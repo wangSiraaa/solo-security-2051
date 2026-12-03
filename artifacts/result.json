@@ -1,0 +1,3542 @@
+{
+  "title": "冷启动上电见证核验与模拟台架放行全流程结果",
+  "question": "两套组件都写着已经自检，开箱后的冷启动能成立吗？",
+  "answer_summary": "仅凭箱面自检标注与台账两份“上次完成报告”不能成立：旧报告不可复用，且甲↔乙在证据层互锁。把校验工具当场签发、在有效期内的引导许可（工具照会）补入本轮现场证据后，可签出可行次序 乙(凭工具照会) → 甲(凭乙核验后照会)；交付班组凭该次序过许可证/空插座/保护托盘闸门，在 SIM-RACK-01/SOCK-2 真实释放新托盘。若唯一插座被上一客户保护托盘占用，则同一次序下新单只预约。故障重启的两种长期保管方案均独立演练兑现；最终新停电轮次以三个不同启动条件附件导出 OUT-A(安全垫)→OUT-B(附件一照会)→OUT-C(工具许可) 并在 SOCK-3 真实释放。",
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "id": "CB-01",
+      "name": "无工具/独立依据时冷启动不成立（甲↔乙互锁）",
+      "ok": true,
+      "detail": "no_tool.feasible=False，策略环=['JIA', 'YI', 'JIA']；阻塞：JIA:['现场证据中没有对应依据']；YI:['现场证据中没有对应依据', '现场证据中没有对应依据']"
+    },
+    {
+      "id": "CB-02",
+      "name": "过期工具许可不能充当有效照会",
+      "ok": true,
+      "detail": "expired.feasible=False（许可窗口 08:00~08:30，推导时刻 09:05）"
+    },
+    {
+      "id": "CB-03",
+      "name": "两份上次完成报告被排除在本轮证据之外",
+      "ok": true,
+      "detail": "台账历史/装机报告 13 条全部 admitted=False；正向次序未消费任何台账报告"
+    },
+    {
+      "id": "CB-04",
+      "name": "补入工具照会后签出可行次序 乙→甲",
+      "ok": true,
+      "detail": "order=['YI', 'JIA']；已按实际顺序导出 2 条上电见证，签名次序 SEQ-CB-20261203-01-02 可交付班组过闸。"
+    },
+    {
+      "id": "CB-05",
+      "name": "乙从工具有效照会 PERMIT-CB1-7F3A 开始",
+      "ok": true,
+      "detail": "乙 seq=1 消费 PERMIT-CB1-7F3A（乙的备选②：看到机房校验工具 VT-SITE-01 当场生成、在有效期内的引导许可（工具照会）），开始于 2026-12-03T09:05:00+08:00"
+    },
+    {
+      "id": "CB-06",
+      "name": "甲从乙核验后发出的照会 AT-YI 开始且因果在先",
+      "ok": true,
+      "detail": "甲 seq=2 消费 AT-YI-CB-20261203-01；乙 seq=1 在先"
+    },
+    {
+      "id": "CB-07",
+      "name": "签名次序哈希可复核",
+      "ok": true,
+      "detail": "sequence=SEQ-CB-20261203-01-02 signature=sha256:c69704b01f5153893…"
+    },
+    {
+      "id": "CB-08",
+      "name": "交付班组过许可证/签名/空插座/保护托盘四关后真实释放",
+      "ok": true,
+      "detail": "decision=RELEASE，选座=SOCK-2，释放事件=REL-SIM-RACK-01-0001，上电=True"
+    },
+    {
+      "id": "CB-09",
+      "name": "上一客户保护中的在用托盘未被触动",
+      "ok": true,
+      "detail": "SOCK-1 仍为 TRAY-PREV-CUST09（protected=True, in_use=True）；新托盘落在 SOCK-2"
+    },
+    {
+      "id": "CB-10",
+      "name": "旧托盘占着唯一测试插座时新单只预约、不释放",
+      "ok": true,
+      "detail": "decision=RESERVE，预约=RES-ORDER-CB1-RES，原因=NO_FREE_TEST_SOCKET_OCCUPIED_BY_PROTECTED_TRAY"
+    },
+    {
+      "id": "CB-11",
+      "name": "预约使用的是同一份签出次序",
+      "ok": true,
+      "detail": "main=SEQ-CB-20261203-01-02 sole=SEQ-CB-20261203-01-02 signed=SEQ-CB-20261203-01-02"
+    },
+    {
+      "id": "PA-01",
+      "name": "方案A：固定垫复验后无移动工具也能恢复 垫→REC-A1→A2→A3",
+      "ok": true,
+      "detail": "order=['REC-A1', 'REC-A2', 'REC-A3']；首件消费固定垫证据 PAD-EV-RSTA-A-01；全程无工具许可"
+    },
+    {
+      "id": "PA-02",
+      "name": "方案A：垫长期占座，容量约定兑现为少接一家固定试单",
+      "ok": true,
+      "detail": "有效容量=1；接受=['FIXED-ORDER-A1']，顺延=['FIXED-ORDER-A2']"
+    },
+    {
+      "id": "PA-03",
+      "name": "方案A：恢复批过闸并真实释放、当轮上电",
+      "ok": true,
+      "detail": "decision=RELEASE socket=SOCK-R1"
+    },
+    {
+      "id": "PB-01",
+      "name": "方案B：临时工具到场前恢复持续阻塞、新试单等待",
+      "ok": true,
+      "detail": "early.feasible=False，mid.feasible=False；等待单=NEW-TRIAL-B1,NEW-TRIAL-B2"
+    },
+    {
+      "id": "PB-02",
+      "name": "方案B：工具真正到场并当场签发有效许可后次序成立",
+      "ok": true,
+      "detail": "order=['TB1', 'TB2', 'TB3']；许可生成 2026-12-03T10:48:00+08:00 >= 到场 2026-12-03T10:47:00+08:00"
+    },
+    {
+      "id": "PB-03",
+      "name": "方案B：等待的两张新试单在到场后用同一次序释放",
+      "ok": true,
+      "detail": "释放事件=['REL-SIM-RACK-01-0006', 'REL-SIM-RACK-01-0008']；插座=SOCK-R1,SOCK-R2"
+    },
+    {
+      "id": "PB-04",
+      "name": "方案B：已获收入第二托盘的座被保留、未被垫占用",
+      "ok": true,
+      "detail": "座位 CAP-SEAT-1 状态=paid_revenue_tray，占用者=TRAY-REV-PAID-2，收款订单=REV-ORDER-2026-002"
+    },
+    {
+      "id": "PB-05",
+      "name": "方案B 合同可独自兑现",
+      "ok": true,
+      "detail": "到场前等待、到场后恢复、收入托盘座位保留，全部成立"
+    },
+    {
+      "id": "OUT-01",
+      "name": "新停电轮次三附件按不同任一条件导出次序 A→B→C",
+      "ok": true,
+      "detail": "order=['OUT-A', 'OUT-B', 'OUT-C']；依据种类=['independent_safety_pad', 'component_attestation', 'tool_bootstrap_permit']；依据=['PAD-EV-OUT3-01', 'AT-OUT-A-OUT-20261203-03', 'PERMIT-OUT3-9K2']"
+    },
+    {
+      "id": "OUT-02",
+      "name": "最终轮次过闸：新托盘释放到 SOCK-3，保护旧托盘仍在 SOCK-1",
+      "ok": true,
+      "detail": "decision=RELEASE 选座=SOCK-3；SOCK-1=TRAY-PREV-CUST09 保护中；释放事件=REL-SIM-RACK-01-0010"
+    },
+    {
+      "id": "SYS-01",
+      "name": "全流程未执行任何被登记组件代码",
+      "ok": true,
+      "detail": "所有 Component.code_ref 仅登记不调用；DerivationResult.code_executed=False"
+    }
+  ],
+  "receipt_index": {
+    "JIA": {
+      "cid": "JIA",
+      "name": "display-attachment-jia",
+      "version": "1.4.0",
+      "supplier": "甲供方·华宸展陈合成附件",
+      "digest": "61c2e71629aa02f6a65c0513cdffdb2295db6eb50dd344130e260a99cb4b9978",
+      "device": "SIM-DEV-JIA",
+      "rack": "SIM-RACK-01",
+      "receipt_build": {
+        "name": "display-attachment-jia",
+        "version": "1.4.0",
+        "supplier": "甲供方·华宸展陈合成附件",
+        "digest": "61c2e71629aa02f6a65c0513cdffdb2295db6eb50dd344130e260a99cb4b9978",
+        "reports": [
+          {
+            "service": "SIM-DEV-JIA",
+            "report": "PREV-RUN-009 上次完成报告：甲“前次运行正常”，上电核验通过（2026-12-02 17:40）"
+          },
+          {
+            "service": "SIM-DEV-JIA",
+            "report": "装机登记：甲版本 1.4.0 装到模拟设备 SIM-DEV-JIA / 试架 SIM-RACK-01（装机本身不等于上电核验）"
+          }
+        ]
+      },
+      "installed_services": [
+        "SIM-DEV-JIA"
+      ],
+      "reports": [
+        {
+          "service": "SIM-DEV-JIA",
+          "report": "PREV-RUN-009 上次完成报告：甲“前次运行正常”，上电核验通过（2026-12-02 17:40）"
+        },
+        {
+          "service": "SIM-DEV-JIA",
+          "report": "装机登记：甲版本 1.4.0 装到模拟设备 SIM-DEV-JIA / 试架 SIM-RACK-01（装机本身不等于上电核验）"
+        }
+      ]
+    },
+    "YI": {
+      "cid": "YI",
+      "name": "display-attachment-yi",
+      "version": "2.1.0",
+      "supplier": "乙供方·砺成展陈合成附件",
+      "digest": "562f8172151648b5e229549e81427e9b837ca81f1ab6885eeeec2bbc2d5755a6",
+      "device": "SIM-DEV-YI",
+      "rack": "SIM-RACK-01",
+      "receipt_build": {
+        "name": "display-attachment-yi",
+        "version": "2.1.0",
+        "supplier": "乙供方·砺成展陈合成附件",
+        "digest": "562f8172151648b5e229549e81427e9b837ca81f1ab6885eeeec2bbc2d5755a6",
+        "reports": [
+          {
+            "service": "SIM-DEV-YI",
+            "report": "PREV-RUN-009 上次完成报告：乙“前次运行正常”，上电核验通过（2026-12-02 17:42）"
+          },
+          {
+            "service": "SIM-DEV-YI",
+            "report": "装机登记：乙版本 2.1.0 装到模拟设备 SIM-DEV-YI / 试架 SIM-RACK-01（装机本身不等于上电核验）"
+          }
+        ]
+      },
+      "installed_services": [
+        "SIM-DEV-YI"
+      ],
+      "reports": [
+        {
+          "service": "SIM-DEV-YI",
+          "report": "PREV-RUN-009 上次完成报告：乙“前次运行正常”，上电核验通过（2026-12-02 17:42）"
+        },
+        {
+          "service": "SIM-DEV-YI",
+          "report": "装机登记：乙版本 2.1.0 装到模拟设备 SIM-DEV-YI / 试架 SIM-RACK-01（装机本身不等于上电核验）"
+        }
+      ]
+    },
+    "OUT-A": {
+      "cid": "OUT-A",
+      "name": "display-attachment-out-a",
+      "version": "3.1.0",
+      "supplier": "南屏·展陈保护合成供方",
+      "digest": "07442f579694be5120bd15f55c309977e52fa1380e51323abe39ad1b7d52d7f0",
+      "device": "SIM-DEV-OUT-A",
+      "rack": "SIM-RACK-01",
+      "receipt_build": {
+        "name": "display-attachment-out-a",
+        "version": "3.1.0",
+        "supplier": "南屏·展陈保护合成供方",
+        "digest": "07442f579694be5120bd15f55c309977e52fa1380e51323abe39ad1b7d52d7f0",
+        "reports": [
+          {
+            "service": "SIM-DEV-OUT-A",
+            "report": "装机登记：附件一 3.1.0 装到 SIM-DEV-OUT-A / SIM-RACK-01 安装位 ATT-MOUNT-1"
+          }
+        ]
+      },
+      "installed_services": [
+        "SIM-DEV-OUT-A"
+      ],
+      "reports": [
+        {
+          "service": "SIM-DEV-OUT-A",
+          "report": "装机登记：附件一 3.1.0 装到 SIM-DEV-OUT-A / SIM-RACK-01 安装位 ATT-MOUNT-1"
+        }
+      ]
+    },
+    "OUT-B": {
+      "cid": "OUT-B",
+      "name": "display-attachment-out-b",
+      "version": "2.4.1",
+      "supplier": "北桥·展陈保护合成供方",
+      "digest": "88cad4e0f7668259e32cc761918e7b89ede5a28c1f9bbfed16c35f469f594c3a",
+      "device": "SIM-DEV-OUT-B",
+      "rack": "SIM-RACK-01",
+      "receipt_build": {
+        "name": "display-attachment-out-b",
+        "version": "2.4.1",
+        "supplier": "北桥·展陈保护合成供方",
+        "digest": "88cad4e0f7668259e32cc761918e7b89ede5a28c1f9bbfed16c35f469f594c3a",
+        "reports": [
+          {
+            "service": "SIM-DEV-OUT-B",
+            "report": "装机登记：附件二 2.4.1 装到 SIM-DEV-OUT-B / SIM-RACK-01 安装位 ATT-MOUNT-2"
+          }
+        ]
+      },
+      "installed_services": [
+        "SIM-DEV-OUT-B"
+      ],
+      "reports": [
+        {
+          "service": "SIM-DEV-OUT-B",
+          "report": "装机登记：附件二 2.4.1 装到 SIM-DEV-OUT-B / SIM-RACK-01 安装位 ATT-MOUNT-2"
+        }
+      ]
+    },
+    "OUT-C": {
+      "cid": "OUT-C",
+      "name": "display-attachment-out-c",
+      "version": "5.0.2",
+      "supplier": "东岭·展陈保护合成供方",
+      "digest": "40387e940261ce446bb255362fb0c1c4c34694e1ad1d0700bc4c586b627fe90e",
+      "device": "SIM-DEV-OUT-C",
+      "rack": "SIM-RACK-01",
+      "receipt_build": {
+        "name": "display-attachment-out-c",
+        "version": "5.0.2",
+        "supplier": "东岭·展陈保护合成供方",
+        "digest": "40387e940261ce446bb255362fb0c1c4c34694e1ad1d0700bc4c586b627fe90e",
+        "reports": [
+          {
+            "service": "SIM-DEV-OUT-C",
+            "report": "装机登记：附件三 5.0.2 装到 SIM-DEV-OUT-C / SIM-RACK-01 安装位 ATT-MOUNT-3"
+          }
+        ]
+      },
+      "installed_services": [
+        "SIM-DEV-OUT-C"
+      ],
+      "reports": [
+        {
+          "service": "SIM-DEV-OUT-C",
+          "report": "装机登记：附件三 5.0.2 装到 SIM-DEV-OUT-C / SIM-RACK-01 安装位 ATT-MOUNT-3"
+        }
+      ]
+    },
+    "REC-A1": {
+      "cid": "REC-A1",
+      "name": "display-attachment-rec-a1",
+      "version": "1.0.0",
+      "supplier": "同批恢复附件供方·松涛",
+      "digest": "9edf5a8484097649f8ac1db3466ed85cdf72491bc8fd061c1e23948bff27dce6",
+      "device": "SIM-DEV-REC-A1",
+      "rack": "SIM-RACK-01",
+      "receipt_build": {
+        "name": "display-attachment-rec-a1",
+        "version": "1.0.0",
+        "supplier": "同批恢复附件供方·松涛",
+        "digest": "9edf5a8484097649f8ac1db3466ed85cdf72491bc8fd061c1e23948bff27dce6",
+        "reports": [
+          {
+            "service": "SIM-DEV-REC-A1",
+            "report": "装机登记：恢复批附件①装到 SIM-DEV-REC-A1 / SIM-RACK-01"
+          }
+        ]
+      },
+      "installed_services": [
+        "SIM-DEV-REC-A1"
+      ],
+      "reports": [
+        {
+          "service": "SIM-DEV-REC-A1",
+          "report": "装机登记：恢复批附件①装到 SIM-DEV-REC-A1 / SIM-RACK-01"
+        }
+      ]
+    },
+    "REC-A2": {
+      "cid": "REC-A2",
+      "name": "display-attachment-rec-a2",
+      "version": "1.0.0",
+      "supplier": "同批恢复附件供方·松涛",
+      "digest": "fb6f8a5c0d32e6801564a51a13a15c779cc5d78207539d6b4ff8bbb5af3e86fc",
+      "device": "SIM-DEV-REC-A2",
+      "rack": "SIM-RACK-01",
+      "receipt_build": {
+        "name": "display-attachment-rec-a2",
+        "version": "1.0.0",
+        "supplier": "同批恢复附件供方·松涛",
+        "digest": "fb6f8a5c0d32e6801564a51a13a15c779cc5d78207539d6b4ff8bbb5af3e86fc",
+        "reports": [
+          {
+            "service": "SIM-DEV-REC-A2",
+            "report": "装机登记：恢复批附件②装到 SIM-DEV-REC-A2 / SIM-RACK-01"
+          }
+        ]
+      },
+      "installed_services": [
+        "SIM-DEV-REC-A2"
+      ],
+      "reports": [
+        {
+          "service": "SIM-DEV-REC-A2",
+          "report": "装机登记：恢复批附件②装到 SIM-DEV-REC-A2 / SIM-RACK-01"
+        }
+      ]
+    },
+    "REC-A3": {
+      "cid": "REC-A3",
+      "name": "display-attachment-rec-a3",
+      "version": "1.0.0",
+      "supplier": "同批恢复附件供方·松涛",
+      "digest": "1df26f58290cb4789b0f2aa797520c7edcdd943bbbe42159b9f008d018d48ecb",
+      "device": "SIM-DEV-REC-A3",
+      "rack": "SIM-RACK-01",
+      "receipt_build": {
+        "name": "display-attachment-rec-a3",
+        "version": "1.0.0",
+        "supplier": "同批恢复附件供方·松涛",
+        "digest": "1df26f58290cb4789b0f2aa797520c7edcdd943bbbe42159b9f008d018d48ecb",
+        "reports": [
+          {
+            "service": "SIM-DEV-REC-A3",
+            "report": "装机登记：恢复批附件③装到 SIM-DEV-REC-A3 / SIM-RACK-01"
+          }
+        ]
+      },
+      "installed_services": [
+        "SIM-DEV-REC-A3"
+      ],
+      "reports": [
+        {
+          "service": "SIM-DEV-REC-A3",
+          "report": "装机登记：恢复批附件③装到 SIM-DEV-REC-A3 / SIM-RACK-01"
+        }
+      ]
+    },
+    "TB1": {
+      "cid": "TB1",
+      "name": "display-attachment-tb1",
+      "version": "1.0.0",
+      "supplier": "临时工具恢复批供方·竹坞",
+      "digest": "245ad0a5d13ceefd58373108d51620b25e7b060d3971e68d182ecefb94c94563",
+      "device": "SIM-DEV-TB1",
+      "rack": "SIM-RACK-01",
+      "receipt_build": {
+        "name": "display-attachment-tb1",
+        "version": "1.0.0",
+        "supplier": "临时工具恢复批供方·竹坞",
+        "digest": "245ad0a5d13ceefd58373108d51620b25e7b060d3971e68d182ecefb94c94563",
+        "reports": [
+          {
+            "service": "SIM-DEV-TB1",
+            "report": "装机登记：工具恢复批附件①装到 SIM-DEV-TB1 / SIM-RACK-01"
+          }
+        ]
+      },
+      "installed_services": [
+        "SIM-DEV-TB1"
+      ],
+      "reports": [
+        {
+          "service": "SIM-DEV-TB1",
+          "report": "装机登记：工具恢复批附件①装到 SIM-DEV-TB1 / SIM-RACK-01"
+        }
+      ]
+    },
+    "TB2": {
+      "cid": "TB2",
+      "name": "display-attachment-tb2",
+      "version": "1.0.0",
+      "supplier": "临时工具恢复批供方·竹坞",
+      "digest": "3041ca7c0976294484c54ad25e2ba65c6d341facfe7a818b62347a4bf28a27bc",
+      "device": "SIM-DEV-TB2",
+      "rack": "SIM-RACK-01",
+      "receipt_build": {
+        "name": "display-attachment-tb2",
+        "version": "1.0.0",
+        "supplier": "临时工具恢复批供方·竹坞",
+        "digest": "3041ca7c0976294484c54ad25e2ba65c6d341facfe7a818b62347a4bf28a27bc",
+        "reports": [
+          {
+            "service": "SIM-DEV-TB2",
+            "report": "装机登记：工具恢复批附件②装到 SIM-DEV-TB2 / SIM-RACK-01"
+          }
+        ]
+      },
+      "installed_services": [
+        "SIM-DEV-TB2"
+      ],
+      "reports": [
+        {
+          "service": "SIM-DEV-TB2",
+          "report": "装机登记：工具恢复批附件②装到 SIM-DEV-TB2 / SIM-RACK-01"
+        }
+      ]
+    },
+    "TB3": {
+      "cid": "TB3",
+      "name": "display-attachment-tb3",
+      "version": "1.0.0",
+      "supplier": "临时工具恢复批供方·竹坞",
+      "digest": "614fd84380e28f4100694f298f13bbc3682964f9f9c577e28dfba20657e89db8",
+      "device": "SIM-DEV-TB3",
+      "rack": "SIM-RACK-01",
+      "receipt_build": {
+        "name": "display-attachment-tb3",
+        "version": "1.0.0",
+        "supplier": "临时工具恢复批供方·竹坞",
+        "digest": "614fd84380e28f4100694f298f13bbc3682964f9f9c577e28dfba20657e89db8",
+        "reports": [
+          {
+            "service": "SIM-DEV-TB3",
+            "report": "装机登记：工具恢复批附件③装到 SIM-DEV-TB3 / SIM-RACK-01"
+          }
+        ]
+      },
+      "installed_services": [
+        "SIM-DEV-TB3"
+      ],
+      "reports": [
+        {
+          "service": "SIM-DEV-TB3",
+          "report": "装机登记：工具恢复批附件③装到 SIM-DEV-TB3 / SIM-RACK-01"
+        }
+      ]
+    }
+  },
+  "inventory": {
+    "manifest_id": "INV-COLDBOOT-20261203",
+    "title": "验件人提交的装机清单（含版本供货溯源、装机模拟设备与启动条件）",
+    "submitted_by": "验件人·陆检 / VERIFIER-01（合成）",
+    "submitted_at": "2026-12-03T09:10:00+08:00",
+    "receipt_desk": "package_desk.py -> packages.json（依赖回执台）",
+    "global_rules": [
+      "供应方“前次运行正常”等历史完成报告只入台账审计，不作为本轮冷启动核验",
+      "箱面/装箱单“已自检”是主张，不是当前轮次的上电见证",
+      "不执行任何被登记的组件代码；核验由声明式推导器完成",
+      "每个启动条件为 OR 备选；命中证据必须属于当前轮次且在有效期内"
+    ],
+    "total_registered_attachments": 11,
+    "manifests": {
+      "primary_cold_boot": {
+        "round_id": "CB-20261203-01",
+        "rack_id": "SIM-RACK-01",
+        "sequence_id": "SEQ-CB-20261203-01-02",
+        "feasible_order": [
+          "YI",
+          "JIA"
+        ],
+        "entries": [
+          {
+            "cid": "JIA",
+            "display_name": "甲（唯一前件：乙已核验）",
+            "manifest_index": 0,
+            "receipt": {
+              "name": "display-attachment-jia",
+              "version": "1.4.0",
+              "supplier": "甲供方·华宸展陈合成附件",
+              "build_digest": "61c2e71629aa02f6a65c0513cdffdb2295db6eb50dd344130e260a99cb4b9978",
+              "installed_simulated_device": "SIM-DEV-JIA",
+              "rack_id": "SIM-RACK-01",
+              "desk_installed_services": [
+                "SIM-DEV-JIA"
+              ],
+              "desk_reports": [
+                {
+                  "service": "SIM-DEV-JIA",
+                  "report": "PREV-RUN-009 上次完成报告：甲“前次运行正常”，上电核验通过（2026-12-02 17:40）"
+                },
+                {
+                  "service": "SIM-DEV-JIA",
+                  "report": "装机登记：甲版本 1.4.0 装到模拟设备 SIM-DEV-JIA / 试架 SIM-RACK-01（装机本身不等于上电核验）"
+                }
+              ]
+            },
+            "startup_condition_alternatives_OR": [
+              {
+                "kind": "component_attestation",
+                "ref": "YI",
+                "label": "甲的唯一前件：乙已核验后发出的照会"
+              }
+            ],
+            "registered_code_ref": "registered://jia/display-attachment-jia/1.4.0",
+            "registered_code_executed": false,
+            "self_check_claim": "开箱箱面标注：甲组件已自检（供应方主张，非本轮见证）",
+            "claim_is_not_evidence": true
+          },
+          {
+            "cid": "YI",
+            "display_name": "乙（见到甲或校验工具的照会即可开始）",
+            "manifest_index": 1,
+            "receipt": {
+              "name": "display-attachment-yi",
+              "version": "2.1.0",
+              "supplier": "乙供方·砺成展陈合成附件",
+              "build_digest": "562f8172151648b5e229549e81427e9b837ca81f1ab6885eeeec2bbc2d5755a6",
+              "installed_simulated_device": "SIM-DEV-YI",
+              "rack_id": "SIM-RACK-01",
+              "desk_installed_services": [
+                "SIM-DEV-YI"
+              ],
+              "desk_reports": [
+                {
+                  "service": "SIM-DEV-YI",
+                  "report": "PREV-RUN-009 上次完成报告：乙“前次运行正常”，上电核验通过（2026-12-02 17:42）"
+                },
+                {
+                  "service": "SIM-DEV-YI",
+                  "report": "装机登记：乙版本 2.1.0 装到模拟设备 SIM-DEV-YI / 试架 SIM-RACK-01（装机本身不等于上电核验）"
+                }
+              ]
+            },
+            "startup_condition_alternatives_OR": [
+              {
+                "kind": "component_attestation",
+                "ref": "JIA",
+                "label": "乙的备选①：看到甲核验后发出的照会（与甲构成互锁）"
+              },
+              {
+                "kind": "tool_bootstrap_permit",
+                "ref": "VT-SITE-01",
+                "label": "乙的备选②：看到机房校验工具 VT-SITE-01 当场生成、在有效期内的引导许可（工具照会）"
+              }
+            ],
+            "registered_code_ref": "registered://yi/display-attachment-yi/2.1.0",
+            "registered_code_executed": false,
+            "self_check_claim": "开箱箱面标注：乙组件已自检（供应方主张，非本轮见证）",
+            "claim_is_not_evidence": true
+          }
+        ]
+      },
+      "fault_restart_plan_a": {
+        "round_id": "RST-A-20261203",
+        "rack_id": "SIM-RACK-01",
+        "sequence_id": "SEQ-RST-A-20261203-03",
+        "feasible_order": [
+          "REC-A1",
+          "REC-A2",
+          "REC-A3"
+        ],
+        "entries": [
+          {
+            "cid": "REC-A1",
+            "display_name": "方案A恢复批①·垫锚附件",
+            "manifest_index": 0,
+            "receipt": {
+              "name": "display-attachment-rec-a1",
+              "version": "1.0.0",
+              "supplier": "同批恢复附件供方·松涛",
+              "build_digest": "9edf5a8484097649f8ac1db3466ed85cdf72491bc8fd061c1e23948bff27dce6",
+              "installed_simulated_device": "SIM-DEV-REC-A1",
+              "rack_id": "SIM-RACK-01",
+              "desk_installed_services": [
+                "SIM-DEV-REC-A1"
+              ],
+              "desk_reports": [
+                {
+                  "service": "SIM-DEV-REC-A1",
+                  "report": "装机登记：恢复批附件①装到 SIM-DEV-REC-A1 / SIM-RACK-01"
+                }
+              ]
+            },
+            "startup_condition_alternatives_OR": [
+              {
+                "kind": "independent_safety_pad",
+                "ref": "PAD-FIXED-01",
+                "label": "同批附件①：直接依赖固定垫本轮复验证据"
+              }
+            ],
+            "registered_code_ref": "registered://rec-a1/display-attachment-rec-a1/1.0.0",
+            "registered_code_executed": false,
+            "self_check_claim": "装箱单标注：已自检（主张，非本轮见证）",
+            "claim_is_not_evidence": true
+          },
+          {
+            "cid": "REC-A2",
+            "display_name": "方案A恢复批②·照会附件",
+            "manifest_index": 1,
+            "receipt": {
+              "name": "display-attachment-rec-a2",
+              "version": "1.0.0",
+              "supplier": "同批恢复附件供方·松涛",
+              "build_digest": "fb6f8a5c0d32e6801564a51a13a15c779cc5d78207539d6b4ff8bbb5af3e86fc",
+              "installed_simulated_device": "SIM-DEV-REC-A2",
+              "rack_id": "SIM-RACK-01",
+              "desk_installed_services": [
+                "SIM-DEV-REC-A2"
+              ],
+              "desk_reports": [
+                {
+                  "service": "SIM-DEV-REC-A2",
+                  "report": "装机登记：恢复批附件②装到 SIM-DEV-REC-A2 / SIM-RACK-01"
+                }
+              ]
+            },
+            "startup_condition_alternatives_OR": [
+              {
+                "kind": "component_attestation",
+                "ref": "REC-A1",
+                "label": "同批附件②：依赖①核验后照会"
+              }
+            ],
+            "registered_code_ref": "registered://rec-a2/display-attachment-rec-a2/1.0.0",
+            "registered_code_executed": false,
+            "self_check_claim": "装箱单标注：已自检（主张，非本轮见证）",
+            "claim_is_not_evidence": true
+          },
+          {
+            "cid": "REC-A3",
+            "display_name": "方案A恢复批③·链中继附件",
+            "manifest_index": 2,
+            "receipt": {
+              "name": "display-attachment-rec-a3",
+              "version": "1.0.0",
+              "supplier": "同批恢复附件供方·松涛",
+              "build_digest": "1df26f58290cb4789b0f2aa797520c7edcdd943bbbe42159b9f008d018d48ecb",
+              "installed_simulated_device": "SIM-DEV-REC-A3",
+              "rack_id": "SIM-RACK-01",
+              "desk_installed_services": [
+                "SIM-DEV-REC-A3"
+              ],
+              "desk_reports": [
+                {
+                  "service": "SIM-DEV-REC-A3",
+                  "report": "装机登记：恢复批附件③装到 SIM-DEV-REC-A3 / SIM-RACK-01"
+                }
+              ]
+            },
+            "startup_condition_alternatives_OR": [
+              {
+                "kind": "component_attestation",
+                "ref": "REC-A2",
+                "label": "同批附件③：依赖②核验后照会"
+              }
+            ],
+            "registered_code_ref": "registered://rec-a3/display-attachment-rec-a3/1.0.0",
+            "registered_code_executed": false,
+            "self_check_claim": "装箱单标注：已自检（主张，非本轮见证）",
+            "claim_is_not_evidence": true
+          }
+        ]
+      },
+      "fault_restart_plan_b_counterfactual": {
+        "round_id": "RST-B-20261203",
+        "rack_id": "SIM-RACK-01",
+        "sequence_id": "SEQ-RST-B-20261203-03",
+        "feasible_order": [
+          "TB1",
+          "TB2",
+          "TB3"
+        ],
+        "entries": [
+          {
+            "cid": "TB1",
+            "display_name": "方案B恢复批①·工具许可附件",
+            "manifest_index": 0,
+            "receipt": {
+              "name": "display-attachment-tb1",
+              "version": "1.0.0",
+              "supplier": "临时工具恢复批供方·竹坞",
+              "build_digest": "245ad0a5d13ceefd58373108d51620b25e7b060d3971e68d182ecefb94c94563",
+              "installed_simulated_device": "SIM-DEV-TB1",
+              "rack_id": "SIM-RACK-01",
+              "desk_installed_services": [
+                "SIM-DEV-TB1"
+              ],
+              "desk_reports": [
+                {
+                  "service": "SIM-DEV-TB1",
+                  "report": "装机登记：工具恢复批附件①装到 SIM-DEV-TB1 / SIM-RACK-01"
+                }
+              ]
+            },
+            "startup_condition_alternatives_OR": [
+              {
+                "kind": "tool_bootstrap_permit",
+                "ref": "VT-TEMP-02",
+                "label": "恢复批①：依赖临时工具到场后当场生成的许可"
+              }
+            ],
+            "registered_code_ref": "registered://tb1/display-attachment-tb1/1.0.0",
+            "registered_code_executed": false,
+            "self_check_claim": "装箱单标注：已自检（主张，非本轮见证）",
+            "claim_is_not_evidence": true
+          },
+          {
+            "cid": "TB2",
+            "display_name": "方案B恢复批②·照会附件",
+            "manifest_index": 1,
+            "receipt": {
+              "name": "display-attachment-tb2",
+              "version": "1.0.0",
+              "supplier": "临时工具恢复批供方·竹坞",
+              "build_digest": "3041ca7c0976294484c54ad25e2ba65c6d341facfe7a818b62347a4bf28a27bc",
+              "installed_simulated_device": "SIM-DEV-TB2",
+              "rack_id": "SIM-RACK-01",
+              "desk_installed_services": [
+                "SIM-DEV-TB2"
+              ],
+              "desk_reports": [
+                {
+                  "service": "SIM-DEV-TB2",
+                  "report": "装机登记：工具恢复批附件②装到 SIM-DEV-TB2 / SIM-RACK-01"
+                }
+              ]
+            },
+            "startup_condition_alternatives_OR": [
+              {
+                "kind": "component_attestation",
+                "ref": "TB1",
+                "label": "恢复批②：依赖①核验后照会"
+              }
+            ],
+            "registered_code_ref": "registered://tb2/display-attachment-tb2/1.0.0",
+            "registered_code_executed": false,
+            "self_check_claim": "装箱单标注：已自检（主张，非本轮见证）",
+            "claim_is_not_evidence": true
+          },
+          {
+            "cid": "TB3",
+            "display_name": "方案B恢复批③·链中继附件",
+            "manifest_index": 2,
+            "receipt": {
+              "name": "display-attachment-tb3",
+              "version": "1.0.0",
+              "supplier": "临时工具恢复批供方·竹坞",
+              "build_digest": "614fd84380e28f4100694f298f13bbc3682964f9f9c577e28dfba20657e89db8",
+              "installed_simulated_device": "SIM-DEV-TB3",
+              "rack_id": "SIM-RACK-01",
+              "desk_installed_services": [
+                "SIM-DEV-TB3"
+              ],
+              "desk_reports": [
+                {
+                  "service": "SIM-DEV-TB3",
+                  "report": "装机登记：工具恢复批附件③装到 SIM-DEV-TB3 / SIM-RACK-01"
+                }
+              ]
+            },
+            "startup_condition_alternatives_OR": [
+              {
+                "kind": "component_attestation",
+                "ref": "TB2",
+                "label": "恢复批③：依赖②核验后照会"
+              }
+            ],
+            "registered_code_ref": "registered://tb3/display-attachment-tb3/1.0.0",
+            "registered_code_executed": false,
+            "self_check_claim": "装箱单标注：已自检（主张，非本轮见证）",
+            "claim_is_not_evidence": true
+          }
+        ]
+      },
+      "final_outage_three_attachments": {
+        "round_id": "OUT-20261203-03",
+        "rack_id": "SIM-RACK-01",
+        "sequence_id": "SEQ-OUT-20261203-03-03",
+        "feasible_order": [
+          "OUT-A",
+          "OUT-B",
+          "OUT-C"
+        ],
+        "entries": [
+          {
+            "cid": "OUT-A",
+            "display_name": "附件一·垫承型（备选：独立安全垫 / 旧移动工具许可）",
+            "manifest_index": 0,
+            "receipt": {
+              "name": "display-attachment-out-a",
+              "version": "3.1.0",
+              "supplier": "南屏·展陈保护合成供方",
+              "build_digest": "07442f579694be5120bd15f55c309977e52fa1380e51323abe39ad1b7d52d7f0",
+              "installed_simulated_device": "SIM-DEV-OUT-A",
+              "rack_id": "SIM-RACK-01",
+              "desk_installed_services": [
+                "SIM-DEV-OUT-A"
+              ],
+              "desk_reports": [
+                {
+                  "service": "SIM-DEV-OUT-A",
+                  "report": "装机登记：附件一 3.1.0 装到 SIM-DEV-OUT-A / SIM-RACK-01 安装位 ATT-MOUNT-1"
+                }
+              ]
+            },
+            "startup_condition_alternatives_OR": [
+              {
+                "kind": "independent_safety_pad",
+                "ref": "PAD-FIXED-01",
+                "label": "附件一备选①：独立已确认安全垫 PAD-FIXED-01（故障后固定上架并本轮复验）"
+              },
+              {
+                "kind": "tool_bootstrap_permit",
+                "ref": "VT-RETIRED-01",
+                "label": "附件一备选②：已退役移动工具 VT-RETIRED-01 的许可（本轮现场不存在）"
+              }
+            ],
+            "registered_code_ref": "registered://out-a/display-attachment-out-a/3.1.0",
+            "registered_code_executed": false,
+            "self_check_claim": "装箱单标注：附件一自检合格（主张，非本轮见证）",
+            "claim_is_not_evidence": true
+          },
+          {
+            "cid": "OUT-B",
+            "display_name": "附件二·照会中继型（备选：附件一照会 / 备用垫）",
+            "manifest_index": 1,
+            "receipt": {
+              "name": "display-attachment-out-b",
+              "version": "2.4.1",
+              "supplier": "北桥·展陈保护合成供方",
+              "build_digest": "88cad4e0f7668259e32cc761918e7b89ede5a28c1f9bbfed16c35f469f594c3a",
+              "installed_simulated_device": "SIM-DEV-OUT-B",
+              "rack_id": "SIM-RACK-01",
+              "desk_installed_services": [
+                "SIM-DEV-OUT-B"
+              ],
+              "desk_reports": [
+                {
+                  "service": "SIM-DEV-OUT-B",
+                  "report": "装机登记：附件二 2.4.1 装到 SIM-DEV-OUT-B / SIM-RACK-01 安装位 ATT-MOUNT-2"
+                }
+              ]
+            },
+            "startup_condition_alternatives_OR": [
+              {
+                "kind": "component_attestation",
+                "ref": "OUT-A",
+                "label": "附件二备选①：附件一成功核验后才发出的照会"
+              },
+              {
+                "kind": "independent_safety_pad",
+                "ref": "PAD-SPARE-9",
+                "label": "附件二备选②：机房备用垫 PAD-SPARE-9（本轮未做独立确认/复验）"
+              }
+            ],
+            "registered_code_ref": "registered://out-b/display-attachment-out-b/2.4.1",
+            "registered_code_executed": false,
+            "self_check_claim": "装箱单标注：附件二自检合格（主张，非本轮见证）",
+            "claim_is_not_evidence": true
+          },
+          {
+            "cid": "OUT-C",
+            "display_name": "附件三·许可引导型（备选：机房工具当场许可 / 临时工具许可）",
+            "manifest_index": 2,
+            "receipt": {
+              "name": "display-attachment-out-c",
+              "version": "5.0.2",
+              "supplier": "东岭·展陈保护合成供方",
+              "build_digest": "40387e940261ce446bb255362fb0c1c4c34694e1ad1d0700bc4c586b627fe90e",
+              "installed_simulated_device": "SIM-DEV-OUT-C",
+              "rack_id": "SIM-RACK-01",
+              "desk_installed_services": [
+                "SIM-DEV-OUT-C"
+              ],
+              "desk_reports": [
+                {
+                  "service": "SIM-DEV-OUT-C",
+                  "report": "装机登记：附件三 5.0.2 装到 SIM-DEV-OUT-C / SIM-RACK-01 安装位 ATT-MOUNT-3"
+                }
+              ]
+            },
+            "startup_condition_alternatives_OR": [
+              {
+                "kind": "tool_bootstrap_permit",
+                "ref": "VT-SITE-03",
+                "label": "附件三备选①：机房校验工具 VT-SITE-03 在新停电轮次当场生成、带明确有效期的引导许可"
+              },
+              {
+                "kind": "tool_bootstrap_permit",
+                "ref": "VT-TEMP-02",
+                "label": "附件三备选②：故障后派发的临时工具 VT-TEMP-02（方案A下不留场，本轮无许可）"
+              }
+            ],
+            "registered_code_ref": "registered://out-c/display-attachment-out-c/5.0.2",
+            "registered_code_executed": false,
+            "self_check_claim": "装箱单标注：附件三自检合格（主张，非本轮见证）",
+            "claim_is_not_evidence": true
+          }
+        ]
+      }
+    }
+  },
+  "audit": {
+    "component_traces": {
+      "CB-20261203-01": {
+        "YI": {
+          "round_id": "CB-20261203-01",
+          "seq": 1,
+          "cid": "YI",
+          "started_at": "2026-12-03T09:05:00+08:00",
+          "verified_at": "2026-12-03T09:06:30+08:00",
+          "started_from_evidence_id": "PERMIT-CB1-7F3A",
+          "evidence_kind": "tool_bootstrap_permit",
+          "evidence_issuer": "校验工具 VT-SITE-01（机房当场签发引导许可/工具照会）",
+          "evidence_valid_window": "2026-12-03 09:02:00+0800 ~ 2026-12-03 09:32:00+0800",
+          "evidence_source_ref": "VT-SITE-01",
+          "chosen_condition": "乙的备选②：看到机房校验工具 VT-SITE-01 当场生成、在有效期内的引导许可（工具照会）",
+          "emitted_attestation_id": "AT-YI-CB-20261203-01",
+          "causal_predecessor_cid": null,
+          "registered_code_executed": false
+        },
+        "JIA": {
+          "round_id": "CB-20261203-01",
+          "seq": 2,
+          "cid": "JIA",
+          "started_at": "2026-12-03T09:06:50+08:00",
+          "verified_at": "2026-12-03T09:08:50+08:00",
+          "started_from_evidence_id": "AT-YI-CB-20261203-01",
+          "evidence_kind": "component_attestation",
+          "evidence_issuer": "YI 核验完成照会",
+          "evidence_valid_window": "2026-12-03T09:06:30+08:00 起 8 小时",
+          "evidence_source_ref": "YI",
+          "chosen_condition": "甲的唯一前件：乙已核验后发出的照会",
+          "emitted_attestation_id": "AT-JIA-CB-20261203-01",
+          "causal_predecessor_cid": "YI",
+          "registered_code_executed": false
+        }
+      },
+      "RST-A-20261203": {
+        "REC-A1": {
+          "round_id": "RST-A-20261203",
+          "seq": 1,
+          "cid": "REC-A1",
+          "started_at": "2026-12-03T10:08:00+08:00",
+          "verified_at": "2026-12-03T10:09:00+08:00",
+          "started_from_evidence_id": "PAD-EV-RSTA-A-01",
+          "evidence_kind": "independent_safety_pad",
+          "evidence_issuer": "独立校验垫确认台（固定上架 + 上架前复验）",
+          "evidence_valid_window": "2026-12-03 10:08:00+0800 ~ 2026-12-04 10:08:00+0800",
+          "evidence_source_ref": "PAD-FIXED-01",
+          "chosen_condition": "同批附件①：直接依赖固定垫本轮复验证据",
+          "emitted_attestation_id": "AT-REC-A1-RST-A-20261203",
+          "causal_predecessor_cid": null,
+          "registered_code_executed": false
+        },
+        "REC-A2": {
+          "round_id": "RST-A-20261203",
+          "seq": 2,
+          "cid": "REC-A2",
+          "started_at": "2026-12-03T10:09:20+08:00",
+          "verified_at": "2026-12-03T10:10:20+08:00",
+          "started_from_evidence_id": "AT-REC-A1-RST-A-20261203",
+          "evidence_kind": "component_attestation",
+          "evidence_issuer": "REC-A1 核验完成照会",
+          "evidence_valid_window": "2026-12-03T10:09:00+08:00 起 8 小时",
+          "evidence_source_ref": "REC-A1",
+          "chosen_condition": "同批附件②：依赖①核验后照会",
+          "emitted_attestation_id": "AT-REC-A2-RST-A-20261203",
+          "causal_predecessor_cid": "REC-A1",
+          "registered_code_executed": false
+        },
+        "REC-A3": {
+          "round_id": "RST-A-20261203",
+          "seq": 3,
+          "cid": "REC-A3",
+          "started_at": "2026-12-03T10:10:40+08:00",
+          "verified_at": "2026-12-03T10:11:40+08:00",
+          "started_from_evidence_id": "AT-REC-A2-RST-A-20261203",
+          "evidence_kind": "component_attestation",
+          "evidence_issuer": "REC-A2 核验完成照会",
+          "evidence_valid_window": "2026-12-03T10:10:20+08:00 起 8 小时",
+          "evidence_source_ref": "REC-A2",
+          "chosen_condition": "同批附件③：依赖②核验后照会",
+          "emitted_attestation_id": "AT-REC-A3-RST-A-20261203",
+          "causal_predecessor_cid": "REC-A2",
+          "registered_code_executed": false
+        }
+      },
+      "RST-B-20261203": {
+        "TB1": {
+          "round_id": "RST-B-20261203",
+          "seq": 1,
+          "cid": "TB1",
+          "started_at": "2026-12-03T10:48:00+08:00",
+          "verified_at": "2026-12-03T10:49:00+08:00",
+          "started_from_evidence_id": "PERMIT-RSTB-4B77",
+          "evidence_kind": "tool_bootstrap_permit",
+          "evidence_issuer": "临时校验工具 VT-TEMP-02（到场后在机房当场生成）",
+          "evidence_valid_window": "2026-12-03 10:48:00+0800 ~ 2026-12-03 11:18:00+0800",
+          "evidence_source_ref": "VT-TEMP-02",
+          "chosen_condition": "恢复批①：依赖临时工具到场后当场生成的许可",
+          "emitted_attestation_id": "AT-TB1-RST-B-20261203",
+          "causal_predecessor_cid": null,
+          "registered_code_executed": false
+        },
+        "TB2": {
+          "round_id": "RST-B-20261203",
+          "seq": 2,
+          "cid": "TB2",
+          "started_at": "2026-12-03T10:49:20+08:00",
+          "verified_at": "2026-12-03T10:50:20+08:00",
+          "started_from_evidence_id": "AT-TB1-RST-B-20261203",
+          "evidence_kind": "component_attestation",
+          "evidence_issuer": "TB1 核验完成照会",
+          "evidence_valid_window": "2026-12-03T10:49:00+08:00 起 8 小时",
+          "evidence_source_ref": "TB1",
+          "chosen_condition": "恢复批②：依赖①核验后照会",
+          "emitted_attestation_id": "AT-TB2-RST-B-20261203",
+          "causal_predecessor_cid": "TB1",
+          "registered_code_executed": false
+        },
+        "TB3": {
+          "round_id": "RST-B-20261203",
+          "seq": 3,
+          "cid": "TB3",
+          "started_at": "2026-12-03T10:50:40+08:00",
+          "verified_at": "2026-12-03T10:51:40+08:00",
+          "started_from_evidence_id": "AT-TB2-RST-B-20261203",
+          "evidence_kind": "component_attestation",
+          "evidence_issuer": "TB2 核验完成照会",
+          "evidence_valid_window": "2026-12-03T10:50:20+08:00 起 8 小时",
+          "evidence_source_ref": "TB2",
+          "chosen_condition": "恢复批③：依赖②核验后照会",
+          "emitted_attestation_id": "AT-TB3-RST-B-20261203",
+          "causal_predecessor_cid": "TB2",
+          "registered_code_executed": false
+        }
+      },
+      "OUT-20261203-03": {
+        "OUT-A": {
+          "round_id": "OUT-20261203-03",
+          "seq": 1,
+          "cid": "OUT-A",
+          "started_at": "2026-12-03T11:30:00+08:00",
+          "verified_at": "2026-12-03T11:31:30+08:00",
+          "started_from_evidence_id": "PAD-EV-OUT3-01",
+          "evidence_kind": "independent_safety_pad",
+          "evidence_issuer": "独立安全垫确认台（新停电轮次上架前复验）",
+          "evidence_valid_window": "2026-12-03 11:28:00+0800 ~ 2026-12-04 11:28:00+0800",
+          "evidence_source_ref": "PAD-FIXED-01",
+          "chosen_condition": "附件一备选①：独立已确认安全垫 PAD-FIXED-01（故障后固定上架并本轮复验）",
+          "emitted_attestation_id": "AT-OUT-A-OUT-20261203-03",
+          "causal_predecessor_cid": null,
+          "registered_code_executed": false
+        },
+        "OUT-B": {
+          "round_id": "OUT-20261203-03",
+          "seq": 2,
+          "cid": "OUT-B",
+          "started_at": "2026-12-03T11:31:50+08:00",
+          "verified_at": "2026-12-03T11:33:50+08:00",
+          "started_from_evidence_id": "AT-OUT-A-OUT-20261203-03",
+          "evidence_kind": "component_attestation",
+          "evidence_issuer": "OUT-A 核验完成照会",
+          "evidence_valid_window": "2026-12-03T11:31:30+08:00 起 8 小时",
+          "evidence_source_ref": "OUT-A",
+          "chosen_condition": "附件二备选①：附件一成功核验后才发出的照会",
+          "emitted_attestation_id": "AT-OUT-B-OUT-20261203-03",
+          "causal_predecessor_cid": "OUT-A",
+          "registered_code_executed": false
+        },
+        "OUT-C": {
+          "round_id": "OUT-20261203-03",
+          "seq": 3,
+          "cid": "OUT-C",
+          "started_at": "2026-12-03T11:34:10+08:00",
+          "verified_at": "2026-12-03T11:35:10+08:00",
+          "started_from_evidence_id": "PERMIT-OUT3-9K2",
+          "evidence_kind": "tool_bootstrap_permit",
+          "evidence_issuer": "机房校验工具 VT-SITE-03（当场生成引导许可）",
+          "evidence_valid_window": "2026-12-03 11:29:00+0800 ~ 2026-12-03 11:59:00+0800",
+          "evidence_source_ref": "VT-SITE-03",
+          "chosen_condition": "附件三备选①：机房校验工具 VT-SITE-03 在新停电轮次当场生成、带明确有效期的引导许可",
+          "emitted_attestation_id": "AT-OUT-C-OUT-20261203-03",
+          "causal_predecessor_cid": null,
+          "registered_code_executed": false
+        }
+      }
+    },
+    "power_ledger": [
+      {
+        "event_id": "PWR-SIM-RACK-01-0002",
+        "rack_id": "SIM-RACK-01",
+        "round_id": "CB-20261203-01",
+        "powered": true,
+        "at": "2026-12-03T09:12:00+08:00",
+        "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+      },
+      {
+        "event_id": "PWR-SIM-RACK-02-0003",
+        "rack_id": "SIM-RACK-02",
+        "round_id": "CB-20261203-01/SOLE-SOCKET",
+        "powered": false,
+        "at": "2026-12-03T09:18:00+08:00",
+        "reason": "唯一测试插座被上一客户保护中的在用托盘占用，新单仅预约，模拟台架不为新托盘释放/上电"
+      },
+      {
+        "event_id": "PWR-SIM-RACK-01-0005",
+        "rack_id": "SIM-RACK-01",
+        "round_id": "RST-A-20261203",
+        "powered": true,
+        "at": "2026-12-03T10:20:00+08:00",
+        "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+      },
+      {
+        "event_id": "PWR-SIM-RACK-01-0007",
+        "rack_id": "SIM-RACK-01",
+        "round_id": "RST-B-20261203",
+        "powered": true,
+        "at": "2026-12-03T10:55:00+08:00",
+        "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+      },
+      {
+        "event_id": "PWR-SIM-RACK-01-0009",
+        "rack_id": "SIM-RACK-01",
+        "round_id": "RST-B-20261203",
+        "powered": true,
+        "at": "2026-12-03T11:00:00+08:00",
+        "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+      },
+      {
+        "event_id": "PWR-SIM-RACK-01-0011",
+        "rack_id": "SIM-RACK-01",
+        "round_id": "OUT-20261203-03",
+        "powered": true,
+        "at": "2026-12-03T11:36:00+08:00",
+        "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+      }
+    ],
+    "release_events": [
+      {
+        "event_id": "REL-SIM-RACK-01-0001",
+        "round_id": "CB-20261203-01",
+        "rack_id": "SIM-RACK-01",
+        "socket_id": "SOCK-2",
+        "tray_id": "TRAY-CB1-NEW",
+        "order_id": "ORDER-CB1-NEW",
+        "sequence_id": "SEQ-CB-20261203-01-02",
+        "at": "2026-12-03T09:12:00+08:00",
+        "simulated": true,
+        "detail": "凭 SEQ-CB-20261203-01-02 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-2 释放新托盘"
+      },
+      {
+        "event_id": "REL-SIM-RACK-01-0004",
+        "round_id": "RST-A-20261203",
+        "rack_id": "SIM-RACK-01",
+        "socket_id": "SOCK-R1",
+        "tray_id": "TRAY-RSTA-RECOVER-A",
+        "order_id": "ORDER-RSTA-REC-A",
+        "sequence_id": "SEQ-RST-A-20261203-03",
+        "at": "2026-12-03T10:20:00+08:00",
+        "simulated": true,
+        "detail": "凭 SEQ-RST-A-20261203-03 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-R1 释放新托盘"
+      },
+      {
+        "event_id": "REL-SIM-RACK-01-0006",
+        "round_id": "RST-B-20261203",
+        "rack_id": "SIM-RACK-01",
+        "socket_id": "SOCK-R1",
+        "tray_id": "TRAY-B1",
+        "order_id": "NEW-TRIAL-B1",
+        "sequence_id": "SEQ-RST-B-20261203-03",
+        "at": "2026-12-03T10:55:00+08:00",
+        "simulated": true,
+        "detail": "凭 SEQ-RST-B-20261203-03 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-R1 释放新托盘"
+      },
+      {
+        "event_id": "REL-SIM-RACK-01-0008",
+        "round_id": "RST-B-20261203",
+        "rack_id": "SIM-RACK-01",
+        "socket_id": "SOCK-R2",
+        "tray_id": "TRAY-B2",
+        "order_id": "NEW-TRIAL-B2",
+        "sequence_id": "SEQ-RST-B-20261203-03",
+        "at": "2026-12-03T11:00:00+08:00",
+        "simulated": true,
+        "detail": "凭 SEQ-RST-B-20261203-03 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-R2 释放新托盘"
+      },
+      {
+        "event_id": "REL-SIM-RACK-01-0010",
+        "round_id": "OUT-20261203-03",
+        "rack_id": "SIM-RACK-01",
+        "socket_id": "SOCK-3",
+        "tray_id": "TRAY-OUT3-NEW",
+        "order_id": "ORDER-OUT3-01",
+        "sequence_id": "SEQ-OUT-20261203-03-03",
+        "at": "2026-12-03T11:36:00+08:00",
+        "simulated": true,
+        "detail": "凭 SEQ-OUT-20261203-03-03 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-3 释放新托盘"
+      }
+    ],
+    "reservations": [
+      {
+        "reservation_id": "RES-ORDER-CB1-RES",
+        "order_id": "ORDER-CB1-RES",
+        "round_id": "CB-20261203-01/SOLE-SOCKET",
+        "rack_id": "SIM-RACK-02",
+        "sequence_id": "SEQ-CB-20261203-01-02",
+        "reason": "NO_FREE_TEST_SOCKET_OCCUPIED_BY_PROTECTED_TRAY",
+        "waiting_for": "释放出一个空测试插座（且不触动上一客户保护托盘）",
+        "created_at": "2026-12-03T09:18:00+08:00",
+        "status": "WAITING_SOCKET"
+      }
+    ],
+    "fault_events": [
+      {
+        "event": "RACK_FAULT_RESTART",
+        "rack_id": "SIM-RACK-01",
+        "at": "2026-12-03T10:00:00+08:00",
+        "note": "同一个试架故障重启；机房长期保管物品二选一（方案A/B 均已演练）"
+      },
+      {
+        "event": "NEW_POWER_OUTAGE",
+        "rack_id": "SIM-RACK-01",
+        "at": "2026-12-03T11:20:00+08:00",
+        "restored_at": "2026-12-03T11:25:00+08:00",
+        "round_id": "OUT-20261203-03"
+      }
+    ]
+  },
+  "scenario_results": {
+    "core": {
+      "positive": {
+        "round_id": "CB-20261203-01",
+        "feasible": true,
+        "order_cids": [
+          "YI",
+          "JIA"
+        ],
+        "cross_check_ok": true,
+        "code_executed": false,
+        "note": "已按实际顺序导出 2 条上电见证，签名次序 SEQ-CB-20261203-01-02 可交付班组过闸。",
+        "witnesses": [
+          {
+            "seq": 1,
+            "round_id": "CB-20261203-01",
+            "cid": "YI",
+            "status": "power_on_verified",
+            "started_at": "2026-12-03T09:05:00+08:00",
+            "verified_at": "2026-12-03T09:06:30+08:00",
+            "verify_seconds": 90,
+            "condition_index": 1,
+            "condition_label": "乙的备选②：看到机房校验工具 VT-SITE-01 当场生成、在有效期内的引导许可（工具照会）",
+            "consumed_evidence_id": "PERMIT-CB1-7F3A",
+            "consumed_evidence_kind": "tool_bootstrap_permit",
+            "emitted_attestation_id": "AT-YI-CB-20261203-01",
+            "derivation": "coldboot.planner.declarative",
+            "registered_code_executed": false
+          },
+          {
+            "seq": 2,
+            "round_id": "CB-20261203-01",
+            "cid": "JIA",
+            "status": "power_on_verified",
+            "started_at": "2026-12-03T09:06:50+08:00",
+            "verified_at": "2026-12-03T09:08:50+08:00",
+            "verify_seconds": 120,
+            "condition_index": 0,
+            "condition_label": "甲的唯一前件：乙已核验后发出的照会",
+            "consumed_evidence_id": "AT-YI-CB-20261203-01",
+            "consumed_evidence_kind": "component_attestation",
+            "emitted_attestation_id": "AT-JIA-CB-20261203-01",
+            "derivation": "coldboot.planner.declarative",
+            "registered_code_executed": false
+          }
+        ],
+        "sequence": {
+          "seq_id": "SEQ-CB-20261203-01-02",
+          "signer": "验件人·陆检 / VERIFIER-01（合成）",
+          "signed_at": "2026-12-03T09:09:10+08:00",
+          "round_id": "CB-20261203-01",
+          "rack_id": "SIM-RACK-01",
+          "entries": [
+            {
+              "seq": 1,
+              "cid": "YI",
+              "consumed_eid": "PERMIT-CB1-7F3A",
+              "consumed_kind": "tool_bootstrap_permit",
+              "attestation_eid": "AT-YI-CB-20261203-01"
+            },
+            {
+              "seq": 2,
+              "cid": "JIA",
+              "consumed_eid": "AT-YI-CB-20261203-01",
+              "consumed_kind": "component_attestation",
+              "attestation_eid": "AT-JIA-CB-20261203-01"
+            }
+          ],
+          "signature": "sha256:c69704b01f51538933aab4424e8be1d2c0e510cbd83dcf5f3ca4c448c80893df",
+          "algorithm": "sha256-canonical-v1",
+          "verdict": "FEASIBLE",
+          "note": "补入工具照会后签出的甲/乙可行启动次序",
+          "signature_valid": true
+        },
+        "steps": [
+          {
+            "step": 1,
+            "cid": "YI",
+            "clock_before": "2026-12-03T09:05:00+08:00",
+            "clock_after": "2026-12-03T09:06:50+08:00",
+            "chosen_condition_index": 1,
+            "chosen_condition_label": "乙的备选②：看到机房校验工具 VT-SITE-01 当场生成、在有效期内的引导许可（工具照会）",
+            "consumed_eid": "PERMIT-CB1-7F3A",
+            "evaluations": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "JIA",
+                "label": "乙的备选①：看到甲核验后发出的照会（与甲构成互锁）",
+                "satisfied": false,
+                "reason": "现场证据中没有对应依据",
+                "evidence_id": null,
+                "evidence_window": null
+              },
+              {
+                "condition_index": 1,
+                "kind": "tool_bootstrap_permit",
+                "ref": "VT-SITE-01",
+                "label": "乙的备选②：看到机房校验工具 VT-SITE-01 当场生成、在有效期内的引导许可（工具照会）",
+                "satisfied": true,
+                "evidence_id": "PERMIT-CB1-7F3A",
+                "evidence_window": "2026-12-03 09:02:00+0800 ~ 2026-12-03 09:32:00+0800"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "cid": "JIA",
+            "clock_before": "2026-12-03T09:06:50+08:00",
+            "clock_after": "2026-12-03T09:09:10+08:00",
+            "chosen_condition_index": 0,
+            "chosen_condition_label": "甲的唯一前件：乙已核验后发出的照会",
+            "consumed_eid": "AT-YI-CB-20261203-01",
+            "evaluations": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "YI",
+                "label": "甲的唯一前件：乙已核验后发出的照会",
+                "satisfied": true,
+                "evidence_id": "AT-YI-CB-20261203-01",
+                "evidence_window": "2026-12-03 09:06:30+0800 ~ 2026-12-03 17:06:30+0800"
+              }
+            ]
+          }
+        ],
+        "blocked": [],
+        "policy_cycle": null,
+        "admitted_evidence_ids": [
+          "PERMIT-CB1-7F3A",
+          "AT-YI-CB-20261203-01",
+          "AT-JIA-CB-20261203-01"
+        ],
+        "rejected_evidence": [
+          {
+            "eid": "LEDGER-REPORT-JIA-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：甲供方·华宸展陈合成附件",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "JIA",
+              "name": "display-attachment-jia",
+              "version": "1.4.0",
+              "service": "SIM-DEV-JIA",
+              "report_text": "PREV-RUN-009 上次完成报告：甲“前次运行正常”，上电核验通过（2026-12-02 17:40）",
+              "classification": "prior_run_completion_report"
+            },
+            "admitted": false,
+            "note": "供应方报来的“前次运行正常”是既往轮次结论，不得当作本次冷启动已有的核验"
+          },
+          {
+            "eid": "LEDGER-REPORT-JIA-02",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：甲供方·华宸展陈合成附件",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "JIA",
+              "name": "display-attachment-jia",
+              "version": "1.4.0",
+              "service": "SIM-DEV-JIA",
+              "report_text": "装机登记：甲版本 1.4.0 装到模拟设备 SIM-DEV-JIA / 试架 SIM-RACK-01（装机本身不等于上电核验）",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-YI-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：乙供方·砺成展陈合成附件",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "YI",
+              "name": "display-attachment-yi",
+              "version": "2.1.0",
+              "service": "SIM-DEV-YI",
+              "report_text": "PREV-RUN-009 上次完成报告：乙“前次运行正常”，上电核验通过（2026-12-02 17:42）",
+              "classification": "prior_run_completion_report"
+            },
+            "admitted": false,
+            "note": "供应方报来的“前次运行正常”是既往轮次结论，不得当作本次冷启动已有的核验"
+          },
+          {
+            "eid": "LEDGER-REPORT-YI-02",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：乙供方·砺成展陈合成附件",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "YI",
+              "name": "display-attachment-yi",
+              "version": "2.1.0",
+              "service": "SIM-DEV-YI",
+              "report_text": "装机登记：乙版本 2.1.0 装到模拟设备 SIM-DEV-YI / 试架 SIM-RACK-01（装机本身不等于上电核验）",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-OUT-A-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：南屏·展陈保护合成供方",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "OUT-A",
+              "name": "display-attachment-out-a",
+              "version": "3.1.0",
+              "service": "SIM-DEV-OUT-A",
+              "report_text": "装机登记：附件一 3.1.0 装到 SIM-DEV-OUT-A / SIM-RACK-01 安装位 ATT-MOUNT-1",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-OUT-B-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：北桥·展陈保护合成供方",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "OUT-B",
+              "name": "display-attachment-out-b",
+              "version": "2.4.1",
+              "service": "SIM-DEV-OUT-B",
+              "report_text": "装机登记：附件二 2.4.1 装到 SIM-DEV-OUT-B / SIM-RACK-01 安装位 ATT-MOUNT-2",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-OUT-C-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：东岭·展陈保护合成供方",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "OUT-C",
+              "name": "display-attachment-out-c",
+              "version": "5.0.2",
+              "service": "SIM-DEV-OUT-C",
+              "report_text": "装机登记：附件三 5.0.2 装到 SIM-DEV-OUT-C / SIM-RACK-01 安装位 ATT-MOUNT-3",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-REC-A1-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：同批恢复附件供方·松涛",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "REC-A1",
+              "name": "display-attachment-rec-a1",
+              "version": "1.0.0",
+              "service": "SIM-DEV-REC-A1",
+              "report_text": "装机登记：恢复批附件①装到 SIM-DEV-REC-A1 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-REC-A2-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：同批恢复附件供方·松涛",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "REC-A2",
+              "name": "display-attachment-rec-a2",
+              "version": "1.0.0",
+              "service": "SIM-DEV-REC-A2",
+              "report_text": "装机登记：恢复批附件②装到 SIM-DEV-REC-A2 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-REC-A3-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：同批恢复附件供方·松涛",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "REC-A3",
+              "name": "display-attachment-rec-a3",
+              "version": "1.0.0",
+              "service": "SIM-DEV-REC-A3",
+              "report_text": "装机登记：恢复批附件③装到 SIM-DEV-REC-A3 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-TB1-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：临时工具恢复批供方·竹坞",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "TB1",
+              "name": "display-attachment-tb1",
+              "version": "1.0.0",
+              "service": "SIM-DEV-TB1",
+              "report_text": "装机登记：工具恢复批附件①装到 SIM-DEV-TB1 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-TB2-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：临时工具恢复批供方·竹坞",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "TB2",
+              "name": "display-attachment-tb2",
+              "version": "1.0.0",
+              "service": "SIM-DEV-TB2",
+              "report_text": "装机登记：工具恢复批附件②装到 SIM-DEV-TB2 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-TB3-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：临时工具恢复批供方·竹坞",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "TB3",
+              "name": "display-attachment-tb3",
+              "version": "1.0.0",
+              "service": "SIM-DEV-TB3",
+              "report_text": "装机登记：工具恢复批附件③装到 SIM-DEV-TB3 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          }
+        ]
+      },
+      "no_tool_negative": {
+        "round_id": "CB-20261203-01",
+        "feasible": false,
+        "order_cids": [],
+        "cross_check_ok": false,
+        "code_executed": false,
+        "note": "推导停滞：策略依赖存在环 JIA → YI → JIA；当前证据无法打破互锁，冷启动不成立。",
+        "witnesses": [],
+        "sequence": null,
+        "steps": [],
+        "blocked": [
+          {
+            "cid": "JIA",
+            "label": "甲（唯一前件：乙已核验）",
+            "reasons": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "YI",
+                "label": "甲的唯一前件：乙已核验后发出的照会",
+                "reason": "现场证据中没有对应依据",
+                "evidence_id": null
+              }
+            ]
+          },
+          {
+            "cid": "YI",
+            "label": "乙（见到甲或校验工具的照会即可开始）",
+            "reasons": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "JIA",
+                "label": "乙的备选①：看到甲核验后发出的照会（与甲构成互锁）",
+                "reason": "现场证据中没有对应依据",
+                "evidence_id": null
+              },
+              {
+                "condition_index": 1,
+                "kind": "tool_bootstrap_permit",
+                "ref": "VT-SITE-01",
+                "label": "乙的备选②：看到机房校验工具 VT-SITE-01 当场生成、在有效期内的引导许可（工具照会）",
+                "reason": "现场证据中没有对应依据",
+                "evidence_id": null
+              }
+            ]
+          }
+        ],
+        "policy_cycle": [
+          "JIA",
+          "YI",
+          "JIA"
+        ],
+        "admitted_evidence_ids": [],
+        "rejected_evidence": [
+          {
+            "eid": "LEDGER-REPORT-JIA-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：甲供方·华宸展陈合成附件",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "JIA",
+              "name": "display-attachment-jia",
+              "version": "1.4.0",
+              "service": "SIM-DEV-JIA",
+              "report_text": "PREV-RUN-009 上次完成报告：甲“前次运行正常”，上电核验通过（2026-12-02 17:40）",
+              "classification": "prior_run_completion_report"
+            },
+            "admitted": false,
+            "note": "供应方报来的“前次运行正常”是既往轮次结论，不得当作本次冷启动已有的核验"
+          },
+          {
+            "eid": "LEDGER-REPORT-JIA-02",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：甲供方·华宸展陈合成附件",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "JIA",
+              "name": "display-attachment-jia",
+              "version": "1.4.0",
+              "service": "SIM-DEV-JIA",
+              "report_text": "装机登记：甲版本 1.4.0 装到模拟设备 SIM-DEV-JIA / 试架 SIM-RACK-01（装机本身不等于上电核验）",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-YI-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：乙供方·砺成展陈合成附件",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "YI",
+              "name": "display-attachment-yi",
+              "version": "2.1.0",
+              "service": "SIM-DEV-YI",
+              "report_text": "PREV-RUN-009 上次完成报告：乙“前次运行正常”，上电核验通过（2026-12-02 17:42）",
+              "classification": "prior_run_completion_report"
+            },
+            "admitted": false,
+            "note": "供应方报来的“前次运行正常”是既往轮次结论，不得当作本次冷启动已有的核验"
+          },
+          {
+            "eid": "LEDGER-REPORT-YI-02",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：乙供方·砺成展陈合成附件",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "YI",
+              "name": "display-attachment-yi",
+              "version": "2.1.0",
+              "service": "SIM-DEV-YI",
+              "report_text": "装机登记：乙版本 2.1.0 装到模拟设备 SIM-DEV-YI / 试架 SIM-RACK-01（装机本身不等于上电核验）",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-OUT-A-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：南屏·展陈保护合成供方",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "OUT-A",
+              "name": "display-attachment-out-a",
+              "version": "3.1.0",
+              "service": "SIM-DEV-OUT-A",
+              "report_text": "装机登记：附件一 3.1.0 装到 SIM-DEV-OUT-A / SIM-RACK-01 安装位 ATT-MOUNT-1",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-OUT-B-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：北桥·展陈保护合成供方",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "OUT-B",
+              "name": "display-attachment-out-b",
+              "version": "2.4.1",
+              "service": "SIM-DEV-OUT-B",
+              "report_text": "装机登记：附件二 2.4.1 装到 SIM-DEV-OUT-B / SIM-RACK-01 安装位 ATT-MOUNT-2",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-OUT-C-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：东岭·展陈保护合成供方",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "OUT-C",
+              "name": "display-attachment-out-c",
+              "version": "5.0.2",
+              "service": "SIM-DEV-OUT-C",
+              "report_text": "装机登记：附件三 5.0.2 装到 SIM-DEV-OUT-C / SIM-RACK-01 安装位 ATT-MOUNT-3",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-REC-A1-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：同批恢复附件供方·松涛",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "REC-A1",
+              "name": "display-attachment-rec-a1",
+              "version": "1.0.0",
+              "service": "SIM-DEV-REC-A1",
+              "report_text": "装机登记：恢复批附件①装到 SIM-DEV-REC-A1 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-REC-A2-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：同批恢复附件供方·松涛",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "REC-A2",
+              "name": "display-attachment-rec-a2",
+              "version": "1.0.0",
+              "service": "SIM-DEV-REC-A2",
+              "report_text": "装机登记：恢复批附件②装到 SIM-DEV-REC-A2 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-REC-A3-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：同批恢复附件供方·松涛",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "REC-A3",
+              "name": "display-attachment-rec-a3",
+              "version": "1.0.0",
+              "service": "SIM-DEV-REC-A3",
+              "report_text": "装机登记：恢复批附件③装到 SIM-DEV-REC-A3 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-TB1-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：临时工具恢复批供方·竹坞",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "TB1",
+              "name": "display-attachment-tb1",
+              "version": "1.0.0",
+              "service": "SIM-DEV-TB1",
+              "report_text": "装机登记：工具恢复批附件①装到 SIM-DEV-TB1 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-TB2-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：临时工具恢复批供方·竹坞",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "TB2",
+              "name": "display-attachment-tb2",
+              "version": "1.0.0",
+              "service": "SIM-DEV-TB2",
+              "report_text": "装机登记：工具恢复批附件②装到 SIM-DEV-TB2 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-TB3-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：临时工具恢复批供方·竹坞",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "TB3",
+              "name": "display-attachment-tb3",
+              "version": "1.0.0",
+              "service": "SIM-DEV-TB3",
+              "report_text": "装机登记：工具恢复批附件③装到 SIM-DEV-TB3 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          }
+        ]
+      },
+      "expired_permit_negative": {
+        "round_id": "CB-20261203-01",
+        "feasible": false,
+        "order_cids": [],
+        "cross_check_ok": false,
+        "code_executed": false,
+        "note": "推导停滞：策略依赖存在环 JIA → YI → JIA；当前证据无法打破互锁，冷启动不成立。",
+        "witnesses": [],
+        "sequence": null,
+        "steps": [],
+        "blocked": [
+          {
+            "cid": "JIA",
+            "label": "甲（唯一前件：乙已核验）",
+            "reasons": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "YI",
+                "label": "甲的唯一前件：乙已核验后发出的照会",
+                "reason": "现场证据中没有对应依据",
+                "evidence_id": null
+              }
+            ]
+          },
+          {
+            "cid": "YI",
+            "label": "乙（见到甲或校验工具的照会即可开始）",
+            "reasons": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "JIA",
+                "label": "乙的备选①：看到甲核验后发出的照会（与甲构成互锁）",
+                "reason": "现场证据中没有对应依据",
+                "evidence_id": null
+              },
+              {
+                "condition_index": 1,
+                "kind": "tool_bootstrap_permit",
+                "ref": "VT-SITE-01",
+                "label": "乙的备选②：看到机房校验工具 VT-SITE-01 当场生成、在有效期内的引导许可（工具照会）",
+                "reason": "证据存在但在当前时刻不在有效期内",
+                "evidence_id": "PERMIT-CB1-EXPIRED"
+              }
+            ]
+          }
+        ],
+        "policy_cycle": [
+          "JIA",
+          "YI",
+          "JIA"
+        ],
+        "admitted_evidence_ids": [
+          "PERMIT-CB1-EXPIRED"
+        ],
+        "rejected_evidence": [
+          {
+            "eid": "LEDGER-REPORT-JIA-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：甲供方·华宸展陈合成附件",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "JIA",
+              "name": "display-attachment-jia",
+              "version": "1.4.0",
+              "service": "SIM-DEV-JIA",
+              "report_text": "PREV-RUN-009 上次完成报告：甲“前次运行正常”，上电核验通过（2026-12-02 17:40）",
+              "classification": "prior_run_completion_report"
+            },
+            "admitted": false,
+            "note": "供应方报来的“前次运行正常”是既往轮次结论，不得当作本次冷启动已有的核验"
+          },
+          {
+            "eid": "LEDGER-REPORT-JIA-02",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：甲供方·华宸展陈合成附件",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "JIA",
+              "name": "display-attachment-jia",
+              "version": "1.4.0",
+              "service": "SIM-DEV-JIA",
+              "report_text": "装机登记：甲版本 1.4.0 装到模拟设备 SIM-DEV-JIA / 试架 SIM-RACK-01（装机本身不等于上电核验）",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-YI-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：乙供方·砺成展陈合成附件",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "YI",
+              "name": "display-attachment-yi",
+              "version": "2.1.0",
+              "service": "SIM-DEV-YI",
+              "report_text": "PREV-RUN-009 上次完成报告：乙“前次运行正常”，上电核验通过（2026-12-02 17:42）",
+              "classification": "prior_run_completion_report"
+            },
+            "admitted": false,
+            "note": "供应方报来的“前次运行正常”是既往轮次结论，不得当作本次冷启动已有的核验"
+          },
+          {
+            "eid": "LEDGER-REPORT-YI-02",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：乙供方·砺成展陈合成附件",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "YI",
+              "name": "display-attachment-yi",
+              "version": "2.1.0",
+              "service": "SIM-DEV-YI",
+              "report_text": "装机登记：乙版本 2.1.0 装到模拟设备 SIM-DEV-YI / 试架 SIM-RACK-01（装机本身不等于上电核验）",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-OUT-A-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：南屏·展陈保护合成供方",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "OUT-A",
+              "name": "display-attachment-out-a",
+              "version": "3.1.0",
+              "service": "SIM-DEV-OUT-A",
+              "report_text": "装机登记：附件一 3.1.0 装到 SIM-DEV-OUT-A / SIM-RACK-01 安装位 ATT-MOUNT-1",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-OUT-B-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：北桥·展陈保护合成供方",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "OUT-B",
+              "name": "display-attachment-out-b",
+              "version": "2.4.1",
+              "service": "SIM-DEV-OUT-B",
+              "report_text": "装机登记：附件二 2.4.1 装到 SIM-DEV-OUT-B / SIM-RACK-01 安装位 ATT-MOUNT-2",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-OUT-C-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：东岭·展陈保护合成供方",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "OUT-C",
+              "name": "display-attachment-out-c",
+              "version": "5.0.2",
+              "service": "SIM-DEV-OUT-C",
+              "report_text": "装机登记：附件三 5.0.2 装到 SIM-DEV-OUT-C / SIM-RACK-01 安装位 ATT-MOUNT-3",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-REC-A1-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：同批恢复附件供方·松涛",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "REC-A1",
+              "name": "display-attachment-rec-a1",
+              "version": "1.0.0",
+              "service": "SIM-DEV-REC-A1",
+              "report_text": "装机登记：恢复批附件①装到 SIM-DEV-REC-A1 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-REC-A2-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：同批恢复附件供方·松涛",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "REC-A2",
+              "name": "display-attachment-rec-a2",
+              "version": "1.0.0",
+              "service": "SIM-DEV-REC-A2",
+              "report_text": "装机登记：恢复批附件②装到 SIM-DEV-REC-A2 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-REC-A3-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：同批恢复附件供方·松涛",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "REC-A3",
+              "name": "display-attachment-rec-a3",
+              "version": "1.0.0",
+              "service": "SIM-DEV-REC-A3",
+              "report_text": "装机登记：恢复批附件③装到 SIM-DEV-REC-A3 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-TB1-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：临时工具恢复批供方·竹坞",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "TB1",
+              "name": "display-attachment-tb1",
+              "version": "1.0.0",
+              "service": "SIM-DEV-TB1",
+              "report_text": "装机登记：工具恢复批附件①装到 SIM-DEV-TB1 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-TB2-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：临时工具恢复批供方·竹坞",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "TB2",
+              "name": "display-attachment-tb2",
+              "version": "1.0.0",
+              "service": "SIM-DEV-TB2",
+              "report_text": "装机登记：工具恢复批附件②装到 SIM-DEV-TB2 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-TB3-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：临时工具恢复批供方·竹坞",
+            "round_id": "CB-20261203-01",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "TB3",
+              "name": "display-attachment-tb3",
+              "version": "1.0.0",
+              "service": "SIM-DEV-TB3",
+              "report_text": "装机登记：工具恢复批附件③装到 SIM-DEV-TB3 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          }
+        ]
+      },
+      "delivery_release": {
+        "round_id": "CB-20261203-01",
+        "rack_id": "SIM-RACK-01",
+        "order_id": "ORDER-CB1-NEW",
+        "tray_id": "TRAY-CB1-NEW",
+        "sequence_id": "SEQ-CB-20261203-01-02",
+        "at": "2026-12-03T09:12:00+08:00",
+        "decision": "RELEASE",
+        "chosen_socket": "SOCK-2",
+        "checks": [
+          {
+            "name": "crew_license",
+            "passed": true,
+            "detail": "班组 CREW-DELIVERY-03《交付班组·三号班（合成）》执照 CREW-LIC-D3-2026，有效期至 2026-12-31，授权台架 ['SIM-RACK-01', 'SIM-RACK-02']；当前时刻 2026-12-03T09:12:00+08:00 有效且在授权范围内"
+          },
+          {
+            "name": "rack_license",
+            "passed": true,
+            "detail": "台架 SIM-RACK-01 许可证 RACK-LIC-2026-007，有效期 2026-01-01 ~ 2026-12-31；当前有效"
+          },
+          {
+            "name": "signed_sequence",
+            "passed": true,
+            "detail": "签核人 验件人·陆检 / VERIFIER-01（合成） 签出次序 SEQ-CB-20261203-01-02（轮次 CB-20261203-01），步骤 ['YI', 'JIA']；规范哈希复核通过；verdict=FEASIBLE"
+          },
+          {
+            "name": "empty_socket",
+            "passed": true,
+            "detail": "发现空插座 SOCK-2（共 3 个测试插座，2 个空闲），选定该座"
+          },
+          {
+            "name": "protected_previous_tray",
+            "passed": true,
+            "detail": "受保护旧托盘位置：SOCK-1 上 TRAY-PREV-CUST09（客户 上一客户 CUST-PREV-09）处于保护+在用；本次选择 SOCK-2，与其不同，不移动、不覆盖、不断电。"
+          }
+        ],
+        "release": {
+          "event_id": "REL-SIM-RACK-01-0001",
+          "round_id": "CB-20261203-01",
+          "rack_id": "SIM-RACK-01",
+          "socket_id": "SOCK-2",
+          "tray_id": "TRAY-CB1-NEW",
+          "order_id": "ORDER-CB1-NEW",
+          "sequence_id": "SEQ-CB-20261203-01-02",
+          "at": "2026-12-03T09:12:00+08:00",
+          "simulated": true,
+          "detail": "凭 SEQ-CB-20261203-01-02 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-2 释放新托盘"
+        },
+        "reservation": null,
+        "power_event": {
+          "event_id": "PWR-SIM-RACK-01-0002",
+          "rack_id": "SIM-RACK-01",
+          "round_id": "CB-20261203-01",
+          "powered": true,
+          "at": "2026-12-03T09:12:00+08:00",
+          "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+        }
+      },
+      "delivery_sole_socket_reservation": {
+        "round_id": "CB-20261203-01/SOLE-SOCKET",
+        "rack_id": "SIM-RACK-02",
+        "order_id": "ORDER-CB1-RES",
+        "tray_id": "TRAY-CB1-RESERVED",
+        "sequence_id": "SEQ-CB-20261203-01-02",
+        "at": "2026-12-03T09:18:00+08:00",
+        "decision": "RESERVE",
+        "chosen_socket": null,
+        "checks": [
+          {
+            "name": "crew_license",
+            "passed": true,
+            "detail": "班组 CREW-DELIVERY-03《交付班组·三号班（合成）》执照 CREW-LIC-D3-2026，有效期至 2026-12-31，授权台架 ['SIM-RACK-01', 'SIM-RACK-02']；当前时刻 2026-12-03T09:18:00+08:00 有效且在授权范围内"
+          },
+          {
+            "name": "rack_license",
+            "passed": true,
+            "detail": "台架 SIM-RACK-02 许可证 RACK-LIC-2026-012，有效期 2026-01-01 ~ 2026-12-31；当前有效"
+          },
+          {
+            "name": "signed_sequence",
+            "passed": true,
+            "detail": "签核人 验件人·陆检 / VERIFIER-01（合成） 签出次序 SEQ-CB-20261203-01-02（轮次 CB-20261203-01），步骤 ['YI', 'JIA']；规范哈希复核通过；verdict=FEASIBLE"
+          },
+          {
+            "name": "empty_socket",
+            "passed": false,
+            "detail": "没有空测试插座；当前插座占用：SOCK-ONLY=TRAY-PREV-SOLE(上一客户 CUST-PREV-11，保护中，在用)"
+          },
+          {
+            "name": "protected_previous_tray",
+            "passed": true,
+            "detail": "唯一/全部插座被占，其中受保护旧托盘：SOCK-ONLY 上 TRAY-PREV-SOLE（客户 上一客户 CUST-PREV-11，保护=True，在用=True）；禁止强占，转预约。"
+          }
+        ],
+        "release": null,
+        "reservation": {
+          "reservation_id": "RES-ORDER-CB1-RES",
+          "order_id": "ORDER-CB1-RES",
+          "round_id": "CB-20261203-01/SOLE-SOCKET",
+          "rack_id": "SIM-RACK-02",
+          "sequence_id": "SEQ-CB-20261203-01-02",
+          "reason": "NO_FREE_TEST_SOCKET_OCCUPIED_BY_PROTECTED_TRAY",
+          "waiting_for": "释放出一个空测试插座（且不触动上一客户保护托盘）",
+          "created_at": "2026-12-03T09:18:00+08:00",
+          "status": "WAITING_SOCKET"
+        },
+        "power_event": {
+          "event_id": "PWR-SIM-RACK-02-0003",
+          "rack_id": "SIM-RACK-02",
+          "round_id": "CB-20261203-01/SOLE-SOCKET",
+          "powered": false,
+          "at": "2026-12-03T09:18:00+08:00",
+          "reason": "唯一测试插座被上一客户保护中的在用托盘占用，新单仅预约，模拟台架不为新托盘释放/上电"
+        }
+      }
+    },
+    "plan_a_fixed_pad": {
+      "decision": "KEEP_FIXED_PAD",
+      "derivation": {
+        "round_id": "RST-A-20261203",
+        "feasible": true,
+        "order_cids": [
+          "REC-A1",
+          "REC-A2",
+          "REC-A3"
+        ],
+        "cross_check_ok": true,
+        "code_executed": false,
+        "note": "已按实际顺序导出 3 条上电见证，签名次序 SEQ-RST-A-20261203-03 可交付班组过闸。",
+        "witnesses": [
+          {
+            "seq": 1,
+            "round_id": "RST-A-20261203",
+            "cid": "REC-A1",
+            "status": "power_on_verified",
+            "started_at": "2026-12-03T10:08:00+08:00",
+            "verified_at": "2026-12-03T10:09:00+08:00",
+            "verify_seconds": 60,
+            "condition_index": 0,
+            "condition_label": "同批附件①：直接依赖固定垫本轮复验证据",
+            "consumed_evidence_id": "PAD-EV-RSTA-A-01",
+            "consumed_evidence_kind": "independent_safety_pad",
+            "emitted_attestation_id": "AT-REC-A1-RST-A-20261203",
+            "derivation": "coldboot.planner.declarative",
+            "registered_code_executed": false
+          },
+          {
+            "seq": 2,
+            "round_id": "RST-A-20261203",
+            "cid": "REC-A2",
+            "status": "power_on_verified",
+            "started_at": "2026-12-03T10:09:20+08:00",
+            "verified_at": "2026-12-03T10:10:20+08:00",
+            "verify_seconds": 60,
+            "condition_index": 0,
+            "condition_label": "同批附件②：依赖①核验后照会",
+            "consumed_evidence_id": "AT-REC-A1-RST-A-20261203",
+            "consumed_evidence_kind": "component_attestation",
+            "emitted_attestation_id": "AT-REC-A2-RST-A-20261203",
+            "derivation": "coldboot.planner.declarative",
+            "registered_code_executed": false
+          },
+          {
+            "seq": 3,
+            "round_id": "RST-A-20261203",
+            "cid": "REC-A3",
+            "status": "power_on_verified",
+            "started_at": "2026-12-03T10:10:40+08:00",
+            "verified_at": "2026-12-03T10:11:40+08:00",
+            "verify_seconds": 60,
+            "condition_index": 0,
+            "condition_label": "同批附件③：依赖②核验后照会",
+            "consumed_evidence_id": "AT-REC-A2-RST-A-20261203",
+            "consumed_evidence_kind": "component_attestation",
+            "emitted_attestation_id": "AT-REC-A3-RST-A-20261203",
+            "derivation": "coldboot.planner.declarative",
+            "registered_code_executed": false
+          }
+        ],
+        "sequence": {
+          "seq_id": "SEQ-RST-A-20261203-03",
+          "signer": "验件人·陆检 / VERIFIER-01（合成）",
+          "signed_at": "2026-12-03T10:12:00+08:00",
+          "round_id": "RST-A-20261203",
+          "rack_id": "SIM-RACK-01",
+          "entries": [
+            {
+              "seq": 1,
+              "cid": "REC-A1",
+              "consumed_eid": "PAD-EV-RSTA-A-01",
+              "consumed_kind": "independent_safety_pad",
+              "attestation_eid": "AT-REC-A1-RST-A-20261203"
+            },
+            {
+              "seq": 2,
+              "cid": "REC-A2",
+              "consumed_eid": "AT-REC-A1-RST-A-20261203",
+              "consumed_kind": "component_attestation",
+              "attestation_eid": "AT-REC-A2-RST-A-20261203"
+            },
+            {
+              "seq": 3,
+              "cid": "REC-A3",
+              "consumed_eid": "AT-REC-A2-RST-A-20261203",
+              "consumed_kind": "component_attestation",
+              "attestation_eid": "AT-REC-A3-RST-A-20261203"
+            }
+          ],
+          "signature": "sha256:37cc1524901ccbb97ec4da289a84fc9181af3c3675ab9758f903ef817360b42a",
+          "algorithm": "sha256-canonical-v1",
+          "verdict": "FEASIBLE",
+          "note": "方案A：同批附件仅凭固定垫复验证据与照会链恢复，不等移动工具",
+          "signature_valid": true
+        },
+        "steps": [
+          {
+            "step": 1,
+            "cid": "REC-A1",
+            "clock_before": "2026-12-03T10:08:00+08:00",
+            "clock_after": "2026-12-03T10:09:20+08:00",
+            "chosen_condition_index": 0,
+            "chosen_condition_label": "同批附件①：直接依赖固定垫本轮复验证据",
+            "consumed_eid": "PAD-EV-RSTA-A-01",
+            "evaluations": [
+              {
+                "condition_index": 0,
+                "kind": "independent_safety_pad",
+                "ref": "PAD-FIXED-01",
+                "label": "同批附件①：直接依赖固定垫本轮复验证据",
+                "satisfied": true,
+                "evidence_id": "PAD-EV-RSTA-A-01",
+                "evidence_window": "2026-12-03 10:08:00+0800 ~ 2026-12-04 10:08:00+0800"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "cid": "REC-A2",
+            "clock_before": "2026-12-03T10:09:20+08:00",
+            "clock_after": "2026-12-03T10:10:40+08:00",
+            "chosen_condition_index": 0,
+            "chosen_condition_label": "同批附件②：依赖①核验后照会",
+            "consumed_eid": "AT-REC-A1-RST-A-20261203",
+            "evaluations": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "REC-A1",
+                "label": "同批附件②：依赖①核验后照会",
+                "satisfied": true,
+                "evidence_id": "AT-REC-A1-RST-A-20261203",
+                "evidence_window": "2026-12-03 10:09:00+0800 ~ 2026-12-03 18:09:00+0800"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "cid": "REC-A3",
+            "clock_before": "2026-12-03T10:10:40+08:00",
+            "clock_after": "2026-12-03T10:12:00+08:00",
+            "chosen_condition_index": 0,
+            "chosen_condition_label": "同批附件③：依赖②核验后照会",
+            "consumed_eid": "AT-REC-A2-RST-A-20261203",
+            "evaluations": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "REC-A2",
+                "label": "同批附件③：依赖②核验后照会",
+                "satisfied": true,
+                "evidence_id": "AT-REC-A2-RST-A-20261203",
+                "evidence_window": "2026-12-03 10:10:20+0800 ~ 2026-12-03 18:10:20+0800"
+              }
+            ]
+          }
+        ],
+        "blocked": [],
+        "policy_cycle": null,
+        "admitted_evidence_ids": [
+          "PAD-EV-RSTA-A-01",
+          "AT-REC-A1-RST-A-20261203",
+          "AT-REC-A2-RST-A-20261203",
+          "AT-REC-A3-RST-A-20261203"
+        ],
+        "rejected_evidence": []
+      },
+      "capacity": {
+        "contract_id": "FIXED-CAP-CONTRACT-2026Q4",
+        "clause": "固定校验垫长期占一个容量座，按容量约定少接一家固定试单（固定试单承诺 2 家 → 1 家）",
+        "pad_permanent_seat": "CAP-SEAT-1",
+        "original_seats": 2,
+        "effective_capacity": 1,
+        "accepted": [
+          {
+            "order_id": "FIXED-ORDER-A1",
+            "customer": "固定试单客户·甲",
+            "at": "2026-12-03T10:05:00+08:00",
+            "status": "ACCEPTED",
+            "capacity_seat": "CAP-SEAT-2"
+          }
+        ],
+        "deferred": [
+          {
+            "order_id": "FIXED-ORDER-A2",
+            "customer": "固定试单客户·乙",
+            "at": "2026-12-03T10:05:00+08:00",
+            "status": "DEFERRED",
+            "reason": "PAD_PERMANENT_SEAT_REDUCED_FIXED_ORDER_CAPACITY_BY_ONE"
+          }
+        ],
+        "contract_fulfilled": true
+      },
+      "delivery": {
+        "round_id": "RST-A-20261203",
+        "rack_id": "SIM-RACK-01",
+        "order_id": "ORDER-RSTA-REC-A",
+        "tray_id": "TRAY-RSTA-RECOVER-A",
+        "sequence_id": "SEQ-RST-A-20261203-03",
+        "at": "2026-12-03T10:20:00+08:00",
+        "decision": "RELEASE",
+        "chosen_socket": "SOCK-R1",
+        "checks": [
+          {
+            "name": "crew_license",
+            "passed": true,
+            "detail": "班组 CREW-DELIVERY-03《交付班组·三号班（合成）》执照 CREW-LIC-D3-2026，有效期至 2026-12-31，授权台架 ['SIM-RACK-01', 'SIM-RACK-02']；当前时刻 2026-12-03T10:20:00+08:00 有效且在授权范围内"
+          },
+          {
+            "name": "rack_license",
+            "passed": true,
+            "detail": "台架 SIM-RACK-01 许可证 RACK-LIC-2026-007，有效期 2026-01-01 ~ 2026-12-31；当前有效"
+          },
+          {
+            "name": "signed_sequence",
+            "passed": true,
+            "detail": "签核人 验件人·陆检 / VERIFIER-01（合成） 签出次序 SEQ-RST-A-20261203-03（轮次 RST-A-20261203），步骤 ['REC-A1', 'REC-A2', 'REC-A3']；规范哈希复核通过；verdict=FEASIBLE"
+          },
+          {
+            "name": "empty_socket",
+            "passed": true,
+            "detail": "发现空插座 SOCK-R1（共 2 个测试插座，2 个空闲），选定该座"
+          },
+          {
+            "name": "protected_previous_tray",
+            "passed": true,
+            "detail": "受保护旧托盘位置：无登记的受保护托盘；本次选择 SOCK-R1，与其不同，不移动、不覆盖、不断电。"
+          }
+        ],
+        "release": {
+          "event_id": "REL-SIM-RACK-01-0004",
+          "round_id": "RST-A-20261203",
+          "rack_id": "SIM-RACK-01",
+          "socket_id": "SOCK-R1",
+          "tray_id": "TRAY-RSTA-RECOVER-A",
+          "order_id": "ORDER-RSTA-REC-A",
+          "sequence_id": "SEQ-RST-A-20261203-03",
+          "at": "2026-12-03T10:20:00+08:00",
+          "simulated": true,
+          "detail": "凭 SEQ-RST-A-20261203-03 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-R1 释放新托盘"
+        },
+        "reservation": null,
+        "power_event": {
+          "event_id": "PWR-SIM-RACK-01-0005",
+          "rack_id": "SIM-RACK-01",
+          "round_id": "RST-A-20261203",
+          "powered": true,
+          "at": "2026-12-03T10:20:00+08:00",
+          "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+        }
+      }
+    },
+    "plan_b_tool_dispatch": {
+      "decision": "B_EMPTY_SEAT_TOOL_DISPATCH",
+      "early_blocked": {
+        "round_id": "RST-B-20261203",
+        "feasible": false,
+        "order_cids": [],
+        "cross_check_ok": false,
+        "code_executed": false,
+        "note": "推导停滞：存在组件的全部备选条件均无本轮有效证据，冷启动不成立。",
+        "witnesses": [],
+        "sequence": null,
+        "steps": [],
+        "blocked": [
+          {
+            "cid": "TB1",
+            "label": "方案B恢复批①·工具许可附件",
+            "reasons": [
+              {
+                "condition_index": 0,
+                "kind": "tool_bootstrap_permit",
+                "ref": "VT-TEMP-02",
+                "label": "恢复批①：依赖临时工具到场后当场生成的许可",
+                "reason": "现场证据中没有对应依据",
+                "evidence_id": null
+              }
+            ]
+          },
+          {
+            "cid": "TB2",
+            "label": "方案B恢复批②·照会附件",
+            "reasons": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "TB1",
+                "label": "恢复批②：依赖①核验后照会",
+                "reason": "现场证据中没有对应依据",
+                "evidence_id": null
+              }
+            ]
+          },
+          {
+            "cid": "TB3",
+            "label": "方案B恢复批③·链中继附件",
+            "reasons": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "TB2",
+                "label": "恢复批③：依赖②核验后照会",
+                "reason": "现场证据中没有对应依据",
+                "evidence_id": null
+              }
+            ]
+          }
+        ],
+        "policy_cycle": null,
+        "admitted_evidence_ids": [],
+        "rejected_evidence": []
+      },
+      "en_route_blocked": {
+        "round_id": "RST-B-20261203",
+        "feasible": false,
+        "order_cids": [],
+        "cross_check_ok": false,
+        "code_executed": false,
+        "note": "推导停滞：存在组件的全部备选条件均无本轮有效证据，冷启动不成立。",
+        "witnesses": [],
+        "sequence": null,
+        "steps": [],
+        "blocked": [
+          {
+            "cid": "TB1",
+            "label": "方案B恢复批①·工具许可附件",
+            "reasons": [
+              {
+                "condition_index": 0,
+                "kind": "tool_bootstrap_permit",
+                "ref": "VT-TEMP-02",
+                "label": "恢复批①：依赖临时工具到场后当场生成的许可",
+                "reason": "现场证据中没有对应依据",
+                "evidence_id": null
+              }
+            ]
+          },
+          {
+            "cid": "TB2",
+            "label": "方案B恢复批②·照会附件",
+            "reasons": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "TB1",
+                "label": "恢复批②：依赖①核验后照会",
+                "reason": "现场证据中没有对应依据",
+                "evidence_id": null
+              }
+            ]
+          },
+          {
+            "cid": "TB3",
+            "label": "方案B恢复批③·链中继附件",
+            "reasons": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "TB2",
+                "label": "恢复批③：依赖②核验后照会",
+                "reason": "现场证据中没有对应依据",
+                "evidence_id": null
+              }
+            ]
+          }
+        ],
+        "policy_cycle": null,
+        "admitted_evidence_ids": [],
+        "rejected_evidence": []
+      },
+      "after_arrival": {
+        "round_id": "RST-B-20261203",
+        "feasible": true,
+        "order_cids": [
+          "TB1",
+          "TB2",
+          "TB3"
+        ],
+        "cross_check_ok": true,
+        "code_executed": false,
+        "note": "已按实际顺序导出 3 条上电见证，签名次序 SEQ-RST-B-20261203-03 可交付班组过闸。",
+        "witnesses": [
+          {
+            "seq": 1,
+            "round_id": "RST-B-20261203",
+            "cid": "TB1",
+            "status": "power_on_verified",
+            "started_at": "2026-12-03T10:48:00+08:00",
+            "verified_at": "2026-12-03T10:49:00+08:00",
+            "verify_seconds": 60,
+            "condition_index": 0,
+            "condition_label": "恢复批①：依赖临时工具到场后当场生成的许可",
+            "consumed_evidence_id": "PERMIT-RSTB-4B77",
+            "consumed_evidence_kind": "tool_bootstrap_permit",
+            "emitted_attestation_id": "AT-TB1-RST-B-20261203",
+            "derivation": "coldboot.planner.declarative",
+            "registered_code_executed": false
+          },
+          {
+            "seq": 2,
+            "round_id": "RST-B-20261203",
+            "cid": "TB2",
+            "status": "power_on_verified",
+            "started_at": "2026-12-03T10:49:20+08:00",
+            "verified_at": "2026-12-03T10:50:20+08:00",
+            "verify_seconds": 60,
+            "condition_index": 0,
+            "condition_label": "恢复批②：依赖①核验后照会",
+            "consumed_evidence_id": "AT-TB1-RST-B-20261203",
+            "consumed_evidence_kind": "component_attestation",
+            "emitted_attestation_id": "AT-TB2-RST-B-20261203",
+            "derivation": "coldboot.planner.declarative",
+            "registered_code_executed": false
+          },
+          {
+            "seq": 3,
+            "round_id": "RST-B-20261203",
+            "cid": "TB3",
+            "status": "power_on_verified",
+            "started_at": "2026-12-03T10:50:40+08:00",
+            "verified_at": "2026-12-03T10:51:40+08:00",
+            "verify_seconds": 60,
+            "condition_index": 0,
+            "condition_label": "恢复批③：依赖②核验后照会",
+            "consumed_evidence_id": "AT-TB2-RST-B-20261203",
+            "consumed_evidence_kind": "component_attestation",
+            "emitted_attestation_id": "AT-TB3-RST-B-20261203",
+            "derivation": "coldboot.planner.declarative",
+            "registered_code_executed": false
+          }
+        ],
+        "sequence": {
+          "seq_id": "SEQ-RST-B-20261203-03",
+          "signer": "验件人·陆检 / VERIFIER-01（合成）",
+          "signed_at": "2026-12-03T10:52:00+08:00",
+          "round_id": "RST-B-20261203",
+          "rack_id": "SIM-RACK-01",
+          "entries": [
+            {
+              "seq": 1,
+              "cid": "TB1",
+              "consumed_eid": "PERMIT-RSTB-4B77",
+              "consumed_kind": "tool_bootstrap_permit",
+              "attestation_eid": "AT-TB1-RST-B-20261203"
+            },
+            {
+              "seq": 2,
+              "cid": "TB2",
+              "consumed_eid": "AT-TB1-RST-B-20261203",
+              "consumed_kind": "component_attestation",
+              "attestation_eid": "AT-TB2-RST-B-20261203"
+            },
+            {
+              "seq": 3,
+              "cid": "TB3",
+              "consumed_eid": "AT-TB2-RST-B-20261203",
+              "consumed_kind": "component_attestation",
+              "attestation_eid": "AT-TB3-RST-B-20261203"
+            }
+          ],
+          "signature": "sha256:be1c44131bc478baa2cc341fbaf5e26ad54d992fefc5c64befdb0ca5ad4f90ae",
+          "algorithm": "sha256-canonical-v1",
+          "verdict": "FEASIBLE",
+          "note": "方案B 工具到场并签发许可后，恢复次序成立",
+          "signature_valid": true
+        },
+        "steps": [
+          {
+            "step": 1,
+            "cid": "TB1",
+            "clock_before": "2026-12-03T10:48:00+08:00",
+            "clock_after": "2026-12-03T10:49:20+08:00",
+            "chosen_condition_index": 0,
+            "chosen_condition_label": "恢复批①：依赖临时工具到场后当场生成的许可",
+            "consumed_eid": "PERMIT-RSTB-4B77",
+            "evaluations": [
+              {
+                "condition_index": 0,
+                "kind": "tool_bootstrap_permit",
+                "ref": "VT-TEMP-02",
+                "label": "恢复批①：依赖临时工具到场后当场生成的许可",
+                "satisfied": true,
+                "evidence_id": "PERMIT-RSTB-4B77",
+                "evidence_window": "2026-12-03 10:48:00+0800 ~ 2026-12-03 11:18:00+0800"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "cid": "TB2",
+            "clock_before": "2026-12-03T10:49:20+08:00",
+            "clock_after": "2026-12-03T10:50:40+08:00",
+            "chosen_condition_index": 0,
+            "chosen_condition_label": "恢复批②：依赖①核验后照会",
+            "consumed_eid": "AT-TB1-RST-B-20261203",
+            "evaluations": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "TB1",
+                "label": "恢复批②：依赖①核验后照会",
+                "satisfied": true,
+                "evidence_id": "AT-TB1-RST-B-20261203",
+                "evidence_window": "2026-12-03 10:49:00+0800 ~ 2026-12-03 18:49:00+0800"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "cid": "TB3",
+            "clock_before": "2026-12-03T10:50:40+08:00",
+            "clock_after": "2026-12-03T10:52:00+08:00",
+            "chosen_condition_index": 0,
+            "chosen_condition_label": "恢复批③：依赖②核验后照会",
+            "consumed_eid": "AT-TB2-RST-B-20261203",
+            "evaluations": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "TB2",
+                "label": "恢复批③：依赖②核验后照会",
+                "satisfied": true,
+                "evidence_id": "AT-TB2-RST-B-20261203",
+                "evidence_window": "2026-12-03 10:50:20+0800 ~ 2026-12-03 18:50:20+0800"
+              }
+            ]
+          }
+        ],
+        "blocked": [],
+        "policy_cycle": null,
+        "admitted_evidence_ids": [
+          "PERMIT-RSTB-4B77",
+          "AT-TB1-RST-B-20261203",
+          "AT-TB2-RST-B-20261203",
+          "AT-TB3-RST-B-20261203"
+        ],
+        "rejected_evidence": []
+      },
+      "waiting_orders": [
+        {
+          "order_id": "NEW-TRIAL-B1",
+          "tray_id": "TRAY-B1",
+          "status": "WAITING_TOOL_ARRIVAL",
+          "since": "2026-12-03T10:05:00+08:00",
+          "reason": "临时校验工具 VT-TEMP-02 已派发但尚未真正到场，无法当场生成许可"
+        },
+        {
+          "order_id": "NEW-TRIAL-B2",
+          "tray_id": "TRAY-B2",
+          "status": "WAITING_TOOL_ARRIVAL",
+          "since": "2026-12-03T10:05:00+08:00",
+          "reason": "临时校验工具 VT-TEMP-02 已派发但尚未真正到场，无法当场生成许可"
+        }
+      ],
+      "revenue_booking": {
+        "order_id": "REV-ORDER-2026-002",
+        "tray_id": "TRAY-REV-PAID-2",
+        "customer": "已获收入的第二托盘客户",
+        "paid": true,
+        "reserved_seat": "CAP-SEAT-1",
+        "seat_state_after_restart": "paid_revenue_tray",
+        "seat_occupant": "TRAY-REV-PAID-2",
+        "preserved": true
+      },
+      "contract_fulfilled": true,
+      "delivery_order_1": {
+        "round_id": "RST-B-20261203",
+        "rack_id": "SIM-RACK-01",
+        "order_id": "NEW-TRIAL-B1",
+        "tray_id": "TRAY-B1",
+        "sequence_id": "SEQ-RST-B-20261203-03",
+        "at": "2026-12-03T10:55:00+08:00",
+        "decision": "RELEASE",
+        "chosen_socket": "SOCK-R1",
+        "checks": [
+          {
+            "name": "crew_license",
+            "passed": true,
+            "detail": "班组 CREW-DELIVERY-03《交付班组·三号班（合成）》执照 CREW-LIC-D3-2026，有效期至 2026-12-31，授权台架 ['SIM-RACK-01', 'SIM-RACK-02']；当前时刻 2026-12-03T10:55:00+08:00 有效且在授权范围内"
+          },
+          {
+            "name": "rack_license",
+            "passed": true,
+            "detail": "台架 SIM-RACK-01 许可证 RACK-LIC-2026-007，有效期 2026-01-01 ~ 2026-12-31；当前有效"
+          },
+          {
+            "name": "signed_sequence",
+            "passed": true,
+            "detail": "签核人 验件人·陆检 / VERIFIER-01（合成） 签出次序 SEQ-RST-B-20261203-03（轮次 RST-B-20261203），步骤 ['TB1', 'TB2', 'TB3']；规范哈希复核通过；verdict=FEASIBLE"
+          },
+          {
+            "name": "empty_socket",
+            "passed": true,
+            "detail": "发现空插座 SOCK-R1（共 2 个测试插座，2 个空闲），选定该座"
+          },
+          {
+            "name": "protected_previous_tray",
+            "passed": true,
+            "detail": "受保护旧托盘位置：无登记的受保护托盘；本次选择 SOCK-R1，与其不同，不移动、不覆盖、不断电。"
+          }
+        ],
+        "release": {
+          "event_id": "REL-SIM-RACK-01-0006",
+          "round_id": "RST-B-20261203",
+          "rack_id": "SIM-RACK-01",
+          "socket_id": "SOCK-R1",
+          "tray_id": "TRAY-B1",
+          "order_id": "NEW-TRIAL-B1",
+          "sequence_id": "SEQ-RST-B-20261203-03",
+          "at": "2026-12-03T10:55:00+08:00",
+          "simulated": true,
+          "detail": "凭 SEQ-RST-B-20261203-03 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-R1 释放新托盘"
+        },
+        "reservation": null,
+        "power_event": {
+          "event_id": "PWR-SIM-RACK-01-0007",
+          "rack_id": "SIM-RACK-01",
+          "round_id": "RST-B-20261203",
+          "powered": true,
+          "at": "2026-12-03T10:55:00+08:00",
+          "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+        }
+      },
+      "delivery_order_2": {
+        "round_id": "RST-B-20261203",
+        "rack_id": "SIM-RACK-01",
+        "order_id": "NEW-TRIAL-B2",
+        "tray_id": "TRAY-B2",
+        "sequence_id": "SEQ-RST-B-20261203-03",
+        "at": "2026-12-03T11:00:00+08:00",
+        "decision": "RELEASE",
+        "chosen_socket": "SOCK-R2",
+        "checks": [
+          {
+            "name": "crew_license",
+            "passed": true,
+            "detail": "班组 CREW-DELIVERY-03《交付班组·三号班（合成）》执照 CREW-LIC-D3-2026，有效期至 2026-12-31，授权台架 ['SIM-RACK-01', 'SIM-RACK-02']；当前时刻 2026-12-03T11:00:00+08:00 有效且在授权范围内"
+          },
+          {
+            "name": "rack_license",
+            "passed": true,
+            "detail": "台架 SIM-RACK-01 许可证 RACK-LIC-2026-007，有效期 2026-01-01 ~ 2026-12-31；当前有效"
+          },
+          {
+            "name": "signed_sequence",
+            "passed": true,
+            "detail": "签核人 验件人·陆检 / VERIFIER-01（合成） 签出次序 SEQ-RST-B-20261203-03（轮次 RST-B-20261203），步骤 ['TB1', 'TB2', 'TB3']；规范哈希复核通过；verdict=FEASIBLE"
+          },
+          {
+            "name": "empty_socket",
+            "passed": true,
+            "detail": "发现空插座 SOCK-R2（共 2 个测试插座，1 个空闲），选定该座"
+          },
+          {
+            "name": "protected_previous_tray",
+            "passed": true,
+            "detail": "受保护旧托盘位置：无登记的受保护托盘；本次选择 SOCK-R2，与其不同，不移动、不覆盖、不断电。"
+          }
+        ],
+        "release": {
+          "event_id": "REL-SIM-RACK-01-0008",
+          "round_id": "RST-B-20261203",
+          "rack_id": "SIM-RACK-01",
+          "socket_id": "SOCK-R2",
+          "tray_id": "TRAY-B2",
+          "order_id": "NEW-TRIAL-B2",
+          "sequence_id": "SEQ-RST-B-20261203-03",
+          "at": "2026-12-03T11:00:00+08:00",
+          "simulated": true,
+          "detail": "凭 SEQ-RST-B-20261203-03 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-R2 释放新托盘"
+        },
+        "reservation": null,
+        "power_event": {
+          "event_id": "PWR-SIM-RACK-01-0009",
+          "rack_id": "SIM-RACK-01",
+          "round_id": "RST-B-20261203",
+          "powered": true,
+          "at": "2026-12-03T11:00:00+08:00",
+          "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+        }
+      }
+    },
+    "final_outage_three_attachments": {
+      "derivation": {
+        "round_id": "OUT-20261203-03",
+        "feasible": true,
+        "order_cids": [
+          "OUT-A",
+          "OUT-B",
+          "OUT-C"
+        ],
+        "cross_check_ok": true,
+        "code_executed": false,
+        "note": "已按实际顺序导出 3 条上电见证，签名次序 SEQ-OUT-20261203-03-03 可交付班组过闸。",
+        "witnesses": [
+          {
+            "seq": 1,
+            "round_id": "OUT-20261203-03",
+            "cid": "OUT-A",
+            "status": "power_on_verified",
+            "started_at": "2026-12-03T11:30:00+08:00",
+            "verified_at": "2026-12-03T11:31:30+08:00",
+            "verify_seconds": 90,
+            "condition_index": 0,
+            "condition_label": "附件一备选①：独立已确认安全垫 PAD-FIXED-01（故障后固定上架并本轮复验）",
+            "consumed_evidence_id": "PAD-EV-OUT3-01",
+            "consumed_evidence_kind": "independent_safety_pad",
+            "emitted_attestation_id": "AT-OUT-A-OUT-20261203-03",
+            "derivation": "coldboot.planner.declarative",
+            "registered_code_executed": false
+          },
+          {
+            "seq": 2,
+            "round_id": "OUT-20261203-03",
+            "cid": "OUT-B",
+            "status": "power_on_verified",
+            "started_at": "2026-12-03T11:31:50+08:00",
+            "verified_at": "2026-12-03T11:33:50+08:00",
+            "verify_seconds": 120,
+            "condition_index": 0,
+            "condition_label": "附件二备选①：附件一成功核验后才发出的照会",
+            "consumed_evidence_id": "AT-OUT-A-OUT-20261203-03",
+            "consumed_evidence_kind": "component_attestation",
+            "emitted_attestation_id": "AT-OUT-B-OUT-20261203-03",
+            "derivation": "coldboot.planner.declarative",
+            "registered_code_executed": false
+          },
+          {
+            "seq": 3,
+            "round_id": "OUT-20261203-03",
+            "cid": "OUT-C",
+            "status": "power_on_verified",
+            "started_at": "2026-12-03T11:34:10+08:00",
+            "verified_at": "2026-12-03T11:35:10+08:00",
+            "verify_seconds": 60,
+            "condition_index": 0,
+            "condition_label": "附件三备选①：机房校验工具 VT-SITE-03 在新停电轮次当场生成、带明确有效期的引导许可",
+            "consumed_evidence_id": "PERMIT-OUT3-9K2",
+            "consumed_evidence_kind": "tool_bootstrap_permit",
+            "emitted_attestation_id": "AT-OUT-C-OUT-20261203-03",
+            "derivation": "coldboot.planner.declarative",
+            "registered_code_executed": false
+          }
+        ],
+        "sequence": {
+          "seq_id": "SEQ-OUT-20261203-03-03",
+          "signer": "验件人·陆检 / VERIFIER-01（合成）",
+          "signed_at": "2026-12-03T11:35:30+08:00",
+          "round_id": "OUT-20261203-03",
+          "rack_id": "SIM-RACK-01",
+          "entries": [
+            {
+              "seq": 1,
+              "cid": "OUT-A",
+              "consumed_eid": "PAD-EV-OUT3-01",
+              "consumed_kind": "independent_safety_pad",
+              "attestation_eid": "AT-OUT-A-OUT-20261203-03"
+            },
+            {
+              "seq": 2,
+              "cid": "OUT-B",
+              "consumed_eid": "AT-OUT-A-OUT-20261203-03",
+              "consumed_kind": "component_attestation",
+              "attestation_eid": "AT-OUT-B-OUT-20261203-03"
+            },
+            {
+              "seq": 3,
+              "cid": "OUT-C",
+              "consumed_eid": "PERMIT-OUT3-9K2",
+              "consumed_kind": "tool_bootstrap_permit",
+              "attestation_eid": "AT-OUT-C-OUT-20261203-03"
+            }
+          ],
+          "signature": "sha256:27392e13ca3c3a4893aad6de4a12da4452720ef57ffb3c8e25babdc2eb0fe11f",
+          "algorithm": "sha256-canonical-v1",
+          "verdict": "FEASIBLE",
+          "note": "现场切换：三个附件、三类不同任一启动条件、新停电轮次",
+          "signature_valid": true
+        },
+        "steps": [
+          {
+            "step": 1,
+            "cid": "OUT-A",
+            "clock_before": "2026-12-03T11:30:00+08:00",
+            "clock_after": "2026-12-03T11:31:50+08:00",
+            "chosen_condition_index": 0,
+            "chosen_condition_label": "附件一备选①：独立已确认安全垫 PAD-FIXED-01（故障后固定上架并本轮复验）",
+            "consumed_eid": "PAD-EV-OUT3-01",
+            "evaluations": [
+              {
+                "condition_index": 0,
+                "kind": "independent_safety_pad",
+                "ref": "PAD-FIXED-01",
+                "label": "附件一备选①：独立已确认安全垫 PAD-FIXED-01（故障后固定上架并本轮复验）",
+                "satisfied": true,
+                "evidence_id": "PAD-EV-OUT3-01",
+                "evidence_window": "2026-12-03 11:28:00+0800 ~ 2026-12-04 11:28:00+0800"
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "cid": "OUT-B",
+            "clock_before": "2026-12-03T11:31:50+08:00",
+            "clock_after": "2026-12-03T11:34:10+08:00",
+            "chosen_condition_index": 0,
+            "chosen_condition_label": "附件二备选①：附件一成功核验后才发出的照会",
+            "consumed_eid": "AT-OUT-A-OUT-20261203-03",
+            "evaluations": [
+              {
+                "condition_index": 0,
+                "kind": "component_attestation",
+                "ref": "OUT-A",
+                "label": "附件二备选①：附件一成功核验后才发出的照会",
+                "satisfied": true,
+                "evidence_id": "AT-OUT-A-OUT-20261203-03",
+                "evidence_window": "2026-12-03 11:31:30+0800 ~ 2026-12-03 19:31:30+0800"
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "cid": "OUT-C",
+            "clock_before": "2026-12-03T11:34:10+08:00",
+            "clock_after": "2026-12-03T11:35:30+08:00",
+            "chosen_condition_index": 0,
+            "chosen_condition_label": "附件三备选①：机房校验工具 VT-SITE-03 在新停电轮次当场生成、带明确有效期的引导许可",
+            "consumed_eid": "PERMIT-OUT3-9K2",
+            "evaluations": [
+              {
+                "condition_index": 0,
+                "kind": "tool_bootstrap_permit",
+                "ref": "VT-SITE-03",
+                "label": "附件三备选①：机房校验工具 VT-SITE-03 在新停电轮次当场生成、带明确有效期的引导许可",
+                "satisfied": true,
+                "evidence_id": "PERMIT-OUT3-9K2",
+                "evidence_window": "2026-12-03 11:29:00+0800 ~ 2026-12-03 11:59:00+0800"
+              }
+            ]
+          }
+        ],
+        "blocked": [],
+        "policy_cycle": null,
+        "admitted_evidence_ids": [
+          "PAD-EV-OUT3-01",
+          "PERMIT-OUT3-9K2",
+          "AT-OUT-A-OUT-20261203-03",
+          "AT-OUT-B-OUT-20261203-03",
+          "AT-OUT-C-OUT-20261203-03"
+        ],
+        "rejected_evidence": [
+          {
+            "eid": "LEDGER-REPORT-JIA-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：甲供方·华宸展陈合成附件",
+            "round_id": "OUT-20261203-03",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "JIA",
+              "name": "display-attachment-jia",
+              "version": "1.4.0",
+              "service": "SIM-DEV-JIA",
+              "report_text": "PREV-RUN-009 上次完成报告：甲“前次运行正常”，上电核验通过（2026-12-02 17:40）",
+              "classification": "prior_run_completion_report"
+            },
+            "admitted": false,
+            "note": "供应方报来的“前次运行正常”是既往轮次结论，不得当作本次冷启动已有的核验"
+          },
+          {
+            "eid": "LEDGER-REPORT-JIA-02",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：甲供方·华宸展陈合成附件",
+            "round_id": "OUT-20261203-03",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "JIA",
+              "name": "display-attachment-jia",
+              "version": "1.4.0",
+              "service": "SIM-DEV-JIA",
+              "report_text": "装机登记：甲版本 1.4.0 装到模拟设备 SIM-DEV-JIA / 试架 SIM-RACK-01（装机本身不等于上电核验）",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-YI-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：乙供方·砺成展陈合成附件",
+            "round_id": "OUT-20261203-03",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "YI",
+              "name": "display-attachment-yi",
+              "version": "2.1.0",
+              "service": "SIM-DEV-YI",
+              "report_text": "PREV-RUN-009 上次完成报告：乙“前次运行正常”，上电核验通过（2026-12-02 17:42）",
+              "classification": "prior_run_completion_report"
+            },
+            "admitted": false,
+            "note": "供应方报来的“前次运行正常”是既往轮次结论，不得当作本次冷启动已有的核验"
+          },
+          {
+            "eid": "LEDGER-REPORT-YI-02",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：乙供方·砺成展陈合成附件",
+            "round_id": "OUT-20261203-03",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "YI",
+              "name": "display-attachment-yi",
+              "version": "2.1.0",
+              "service": "SIM-DEV-YI",
+              "report_text": "装机登记：乙版本 2.1.0 装到模拟设备 SIM-DEV-YI / 试架 SIM-RACK-01（装机本身不等于上电核验）",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-OUT-A-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：南屏·展陈保护合成供方",
+            "round_id": "OUT-20261203-03",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "OUT-A",
+              "name": "display-attachment-out-a",
+              "version": "3.1.0",
+              "service": "SIM-DEV-OUT-A",
+              "report_text": "装机登记：附件一 3.1.0 装到 SIM-DEV-OUT-A / SIM-RACK-01 安装位 ATT-MOUNT-1",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-OUT-B-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：北桥·展陈保护合成供方",
+            "round_id": "OUT-20261203-03",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "OUT-B",
+              "name": "display-attachment-out-b",
+              "version": "2.4.1",
+              "service": "SIM-DEV-OUT-B",
+              "report_text": "装机登记：附件二 2.4.1 装到 SIM-DEV-OUT-B / SIM-RACK-01 安装位 ATT-MOUNT-2",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-OUT-C-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：东岭·展陈保护合成供方",
+            "round_id": "OUT-20261203-03",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "OUT-C",
+              "name": "display-attachment-out-c",
+              "version": "5.0.2",
+              "service": "SIM-DEV-OUT-C",
+              "report_text": "装机登记：附件三 5.0.2 装到 SIM-DEV-OUT-C / SIM-RACK-01 安装位 ATT-MOUNT-3",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-REC-A1-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：同批恢复附件供方·松涛",
+            "round_id": "OUT-20261203-03",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "REC-A1",
+              "name": "display-attachment-rec-a1",
+              "version": "1.0.0",
+              "service": "SIM-DEV-REC-A1",
+              "report_text": "装机登记：恢复批附件①装到 SIM-DEV-REC-A1 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-REC-A2-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：同批恢复附件供方·松涛",
+            "round_id": "OUT-20261203-03",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "REC-A2",
+              "name": "display-attachment-rec-a2",
+              "version": "1.0.0",
+              "service": "SIM-DEV-REC-A2",
+              "report_text": "装机登记：恢复批附件②装到 SIM-DEV-REC-A2 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-REC-A3-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：同批恢复附件供方·松涛",
+            "round_id": "OUT-20261203-03",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "REC-A3",
+              "name": "display-attachment-rec-a3",
+              "version": "1.0.0",
+              "service": "SIM-DEV-REC-A3",
+              "report_text": "装机登记：恢复批附件③装到 SIM-DEV-REC-A3 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-TB1-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：临时工具恢复批供方·竹坞",
+            "round_id": "OUT-20261203-03",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "TB1",
+              "name": "display-attachment-tb1",
+              "version": "1.0.0",
+              "service": "SIM-DEV-TB1",
+              "report_text": "装机登记：工具恢复批附件①装到 SIM-DEV-TB1 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-TB2-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：临时工具恢复批供方·竹坞",
+            "round_id": "OUT-20261203-03",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "TB2",
+              "name": "display-attachment-tb2",
+              "version": "1.0.0",
+              "service": "SIM-DEV-TB2",
+              "report_text": "装机登记：工具恢复批附件②装到 SIM-DEV-TB2 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          },
+          {
+            "eid": "LEDGER-REPORT-TB3-01",
+            "kind": "supplier_prior_run_report",
+            "issuer": "回执台账/供应方报告：临时工具恢复批供方·竹坞",
+            "round_id": "OUT-20261203-03",
+            "rack_id": null,
+            "valid_from": null,
+            "valid_until": null,
+            "payload": {
+              "cid": "TB3",
+              "name": "display-attachment-tb3",
+              "version": "1.0.0",
+              "service": "SIM-DEV-TB3",
+              "report_text": "装机登记：工具恢复批附件③装到 SIM-DEV-TB3 / SIM-RACK-01",
+              "classification": "install_record"
+            },
+            "admitted": false,
+            "note": "装机登记记录，不是上电核验见证"
+          }
+        ]
+      },
+      "delivery": {
+        "round_id": "OUT-20261203-03",
+        "rack_id": "SIM-RACK-01",
+        "order_id": "ORDER-OUT3-01",
+        "tray_id": "TRAY-OUT3-NEW",
+        "sequence_id": "SEQ-OUT-20261203-03-03",
+        "at": "2026-12-03T11:36:00+08:00",
+        "decision": "RELEASE",
+        "chosen_socket": "SOCK-3",
+        "checks": [
+          {
+            "name": "crew_license",
+            "passed": true,
+            "detail": "班组 CREW-DELIVERY-03《交付班组·三号班（合成）》执照 CREW-LIC-D3-2026，有效期至 2026-12-31，授权台架 ['SIM-RACK-01', 'SIM-RACK-02']；当前时刻 2026-12-03T11:36:00+08:00 有效且在授权范围内"
+          },
+          {
+            "name": "rack_license",
+            "passed": true,
+            "detail": "台架 SIM-RACK-01 许可证 RACK-LIC-2026-007，有效期 2026-01-01 ~ 2026-12-31；当前有效"
+          },
+          {
+            "name": "signed_sequence",
+            "passed": true,
+            "detail": "签核人 验件人·陆检 / VERIFIER-01（合成） 签出次序 SEQ-OUT-20261203-03-03（轮次 OUT-20261203-03），步骤 ['OUT-A', 'OUT-B', 'OUT-C']；规范哈希复核通过；verdict=FEASIBLE"
+          },
+          {
+            "name": "empty_socket",
+            "passed": true,
+            "detail": "发现空插座 SOCK-3（共 3 个测试插座，1 个空闲），选定该座"
+          },
+          {
+            "name": "protected_previous_tray",
+            "passed": true,
+            "detail": "受保护旧托盘位置：SOCK-1 上 TRAY-PREV-CUST09（客户 上一客户 CUST-PREV-09）处于保护+在用；本次选择 SOCK-3，与其不同，不移动、不覆盖、不断电。"
+          }
+        ],
+        "release": {
+          "event_id": "REL-SIM-RACK-01-0010",
+          "round_id": "OUT-20261203-03",
+          "rack_id": "SIM-RACK-01",
+          "socket_id": "SOCK-3",
+          "tray_id": "TRAY-OUT3-NEW",
+          "order_id": "ORDER-OUT3-01",
+          "sequence_id": "SEQ-OUT-20261203-03-03",
+          "at": "2026-12-03T11:36:00+08:00",
+          "simulated": true,
+          "detail": "凭 SEQ-OUT-20261203-03-03 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-3 释放新托盘"
+        },
+        "reservation": null,
+        "power_event": {
+          "event_id": "PWR-SIM-RACK-01-0011",
+          "rack_id": "SIM-RACK-01",
+          "round_id": "OUT-20261203-03",
+          "powered": true,
+          "at": "2026-12-03T11:36:00+08:00",
+          "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+        }
+      }
+    }
+  }
+}

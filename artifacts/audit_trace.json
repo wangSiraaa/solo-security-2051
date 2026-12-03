@@ -1,0 +1,328 @@
+{
+  "component_traces": {
+    "CB-20261203-01": {
+      "YI": {
+        "round_id": "CB-20261203-01",
+        "seq": 1,
+        "cid": "YI",
+        "started_at": "2026-12-03T09:05:00+08:00",
+        "verified_at": "2026-12-03T09:06:30+08:00",
+        "started_from_evidence_id": "PERMIT-CB1-7F3A",
+        "evidence_kind": "tool_bootstrap_permit",
+        "evidence_issuer": "校验工具 VT-SITE-01（机房当场签发引导许可/工具照会）",
+        "evidence_valid_window": "2026-12-03 09:02:00+0800 ~ 2026-12-03 09:32:00+0800",
+        "evidence_source_ref": "VT-SITE-01",
+        "chosen_condition": "乙的备选②：看到机房校验工具 VT-SITE-01 当场生成、在有效期内的引导许可（工具照会）",
+        "emitted_attestation_id": "AT-YI-CB-20261203-01",
+        "causal_predecessor_cid": null,
+        "registered_code_executed": false
+      },
+      "JIA": {
+        "round_id": "CB-20261203-01",
+        "seq": 2,
+        "cid": "JIA",
+        "started_at": "2026-12-03T09:06:50+08:00",
+        "verified_at": "2026-12-03T09:08:50+08:00",
+        "started_from_evidence_id": "AT-YI-CB-20261203-01",
+        "evidence_kind": "component_attestation",
+        "evidence_issuer": "YI 核验完成照会",
+        "evidence_valid_window": "2026-12-03T09:06:30+08:00 起 8 小时",
+        "evidence_source_ref": "YI",
+        "chosen_condition": "甲的唯一前件：乙已核验后发出的照会",
+        "emitted_attestation_id": "AT-JIA-CB-20261203-01",
+        "causal_predecessor_cid": "YI",
+        "registered_code_executed": false
+      }
+    },
+    "RST-A-20261203": {
+      "REC-A1": {
+        "round_id": "RST-A-20261203",
+        "seq": 1,
+        "cid": "REC-A1",
+        "started_at": "2026-12-03T10:08:00+08:00",
+        "verified_at": "2026-12-03T10:09:00+08:00",
+        "started_from_evidence_id": "PAD-EV-RSTA-A-01",
+        "evidence_kind": "independent_safety_pad",
+        "evidence_issuer": "独立校验垫确认台（固定上架 + 上架前复验）",
+        "evidence_valid_window": "2026-12-03 10:08:00+0800 ~ 2026-12-04 10:08:00+0800",
+        "evidence_source_ref": "PAD-FIXED-01",
+        "chosen_condition": "同批附件①：直接依赖固定垫本轮复验证据",
+        "emitted_attestation_id": "AT-REC-A1-RST-A-20261203",
+        "causal_predecessor_cid": null,
+        "registered_code_executed": false
+      },
+      "REC-A2": {
+        "round_id": "RST-A-20261203",
+        "seq": 2,
+        "cid": "REC-A2",
+        "started_at": "2026-12-03T10:09:20+08:00",
+        "verified_at": "2026-12-03T10:10:20+08:00",
+        "started_from_evidence_id": "AT-REC-A1-RST-A-20261203",
+        "evidence_kind": "component_attestation",
+        "evidence_issuer": "REC-A1 核验完成照会",
+        "evidence_valid_window": "2026-12-03T10:09:00+08:00 起 8 小时",
+        "evidence_source_ref": "REC-A1",
+        "chosen_condition": "同批附件②：依赖①核验后照会",
+        "emitted_attestation_id": "AT-REC-A2-RST-A-20261203",
+        "causal_predecessor_cid": "REC-A1",
+        "registered_code_executed": false
+      },
+      "REC-A3": {
+        "round_id": "RST-A-20261203",
+        "seq": 3,
+        "cid": "REC-A3",
+        "started_at": "2026-12-03T10:10:40+08:00",
+        "verified_at": "2026-12-03T10:11:40+08:00",
+        "started_from_evidence_id": "AT-REC-A2-RST-A-20261203",
+        "evidence_kind": "component_attestation",
+        "evidence_issuer": "REC-A2 核验完成照会",
+        "evidence_valid_window": "2026-12-03T10:10:20+08:00 起 8 小时",
+        "evidence_source_ref": "REC-A2",
+        "chosen_condition": "同批附件③：依赖②核验后照会",
+        "emitted_attestation_id": "AT-REC-A3-RST-A-20261203",
+        "causal_predecessor_cid": "REC-A2",
+        "registered_code_executed": false
+      }
+    },
+    "RST-B-20261203": {
+      "TB1": {
+        "round_id": "RST-B-20261203",
+        "seq": 1,
+        "cid": "TB1",
+        "started_at": "2026-12-03T10:48:00+08:00",
+        "verified_at": "2026-12-03T10:49:00+08:00",
+        "started_from_evidence_id": "PERMIT-RSTB-4B77",
+        "evidence_kind": "tool_bootstrap_permit",
+        "evidence_issuer": "临时校验工具 VT-TEMP-02（到场后在机房当场生成）",
+        "evidence_valid_window": "2026-12-03 10:48:00+0800 ~ 2026-12-03 11:18:00+0800",
+        "evidence_source_ref": "VT-TEMP-02",
+        "chosen_condition": "恢复批①：依赖临时工具到场后当场生成的许可",
+        "emitted_attestation_id": "AT-TB1-RST-B-20261203",
+        "causal_predecessor_cid": null,
+        "registered_code_executed": false
+      },
+      "TB2": {
+        "round_id": "RST-B-20261203",
+        "seq": 2,
+        "cid": "TB2",
+        "started_at": "2026-12-03T10:49:20+08:00",
+        "verified_at": "2026-12-03T10:50:20+08:00",
+        "started_from_evidence_id": "AT-TB1-RST-B-20261203",
+        "evidence_kind": "component_attestation",
+        "evidence_issuer": "TB1 核验完成照会",
+        "evidence_valid_window": "2026-12-03T10:49:00+08:00 起 8 小时",
+        "evidence_source_ref": "TB1",
+        "chosen_condition": "恢复批②：依赖①核验后照会",
+        "emitted_attestation_id": "AT-TB2-RST-B-20261203",
+        "causal_predecessor_cid": "TB1",
+        "registered_code_executed": false
+      },
+      "TB3": {
+        "round_id": "RST-B-20261203",
+        "seq": 3,
+        "cid": "TB3",
+        "started_at": "2026-12-03T10:50:40+08:00",
+        "verified_at": "2026-12-03T10:51:40+08:00",
+        "started_from_evidence_id": "AT-TB2-RST-B-20261203",
+        "evidence_kind": "component_attestation",
+        "evidence_issuer": "TB2 核验完成照会",
+        "evidence_valid_window": "2026-12-03T10:50:20+08:00 起 8 小时",
+        "evidence_source_ref": "TB2",
+        "chosen_condition": "恢复批③：依赖②核验后照会",
+        "emitted_attestation_id": "AT-TB3-RST-B-20261203",
+        "causal_predecessor_cid": "TB2",
+        "registered_code_executed": false
+      }
+    },
+    "OUT-20261203-03": {
+      "OUT-A": {
+        "round_id": "OUT-20261203-03",
+        "seq": 1,
+        "cid": "OUT-A",
+        "started_at": "2026-12-03T11:30:00+08:00",
+        "verified_at": "2026-12-03T11:31:30+08:00",
+        "started_from_evidence_id": "PAD-EV-OUT3-01",
+        "evidence_kind": "independent_safety_pad",
+        "evidence_issuer": "独立安全垫确认台（新停电轮次上架前复验）",
+        "evidence_valid_window": "2026-12-03 11:28:00+0800 ~ 2026-12-04 11:28:00+0800",
+        "evidence_source_ref": "PAD-FIXED-01",
+        "chosen_condition": "附件一备选①：独立已确认安全垫 PAD-FIXED-01（故障后固定上架并本轮复验）",
+        "emitted_attestation_id": "AT-OUT-A-OUT-20261203-03",
+        "causal_predecessor_cid": null,
+        "registered_code_executed": false
+      },
+      "OUT-B": {
+        "round_id": "OUT-20261203-03",
+        "seq": 2,
+        "cid": "OUT-B",
+        "started_at": "2026-12-03T11:31:50+08:00",
+        "verified_at": "2026-12-03T11:33:50+08:00",
+        "started_from_evidence_id": "AT-OUT-A-OUT-20261203-03",
+        "evidence_kind": "component_attestation",
+        "evidence_issuer": "OUT-A 核验完成照会",
+        "evidence_valid_window": "2026-12-03T11:31:30+08:00 起 8 小时",
+        "evidence_source_ref": "OUT-A",
+        "chosen_condition": "附件二备选①：附件一成功核验后才发出的照会",
+        "emitted_attestation_id": "AT-OUT-B-OUT-20261203-03",
+        "causal_predecessor_cid": "OUT-A",
+        "registered_code_executed": false
+      },
+      "OUT-C": {
+        "round_id": "OUT-20261203-03",
+        "seq": 3,
+        "cid": "OUT-C",
+        "started_at": "2026-12-03T11:34:10+08:00",
+        "verified_at": "2026-12-03T11:35:10+08:00",
+        "started_from_evidence_id": "PERMIT-OUT3-9K2",
+        "evidence_kind": "tool_bootstrap_permit",
+        "evidence_issuer": "机房校验工具 VT-SITE-03（当场生成引导许可）",
+        "evidence_valid_window": "2026-12-03 11:29:00+0800 ~ 2026-12-03 11:59:00+0800",
+        "evidence_source_ref": "VT-SITE-03",
+        "chosen_condition": "附件三备选①：机房校验工具 VT-SITE-03 在新停电轮次当场生成、带明确有效期的引导许可",
+        "emitted_attestation_id": "AT-OUT-C-OUT-20261203-03",
+        "causal_predecessor_cid": null,
+        "registered_code_executed": false
+      }
+    }
+  },
+  "power_ledger": [
+    {
+      "event_id": "PWR-SIM-RACK-01-0002",
+      "rack_id": "SIM-RACK-01",
+      "round_id": "CB-20261203-01",
+      "powered": true,
+      "at": "2026-12-03T09:12:00+08:00",
+      "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+    },
+    {
+      "event_id": "PWR-SIM-RACK-02-0003",
+      "rack_id": "SIM-RACK-02",
+      "round_id": "CB-20261203-01/SOLE-SOCKET",
+      "powered": false,
+      "at": "2026-12-03T09:18:00+08:00",
+      "reason": "唯一测试插座被上一客户保护中的在用托盘占用，新单仅预约，模拟台架不为新托盘释放/上电"
+    },
+    {
+      "event_id": "PWR-SIM-RACK-01-0005",
+      "rack_id": "SIM-RACK-01",
+      "round_id": "RST-A-20261203",
+      "powered": true,
+      "at": "2026-12-03T10:20:00+08:00",
+      "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+    },
+    {
+      "event_id": "PWR-SIM-RACK-01-0007",
+      "rack_id": "SIM-RACK-01",
+      "round_id": "RST-B-20261203",
+      "powered": true,
+      "at": "2026-12-03T10:55:00+08:00",
+      "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+    },
+    {
+      "event_id": "PWR-SIM-RACK-01-0009",
+      "rack_id": "SIM-RACK-01",
+      "round_id": "RST-B-20261203",
+      "powered": true,
+      "at": "2026-12-03T11:00:00+08:00",
+      "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+    },
+    {
+      "event_id": "PWR-SIM-RACK-01-0011",
+      "rack_id": "SIM-RACK-01",
+      "round_id": "OUT-20261203-03",
+      "powered": true,
+      "at": "2026-12-03T11:36:00+08:00",
+      "reason": "全部附件上电见证完成且闸门通过，台架 SIM-RACK-01 当轮上电，托盘动作已释放"
+    }
+  ],
+  "release_events": [
+    {
+      "event_id": "REL-SIM-RACK-01-0001",
+      "round_id": "CB-20261203-01",
+      "rack_id": "SIM-RACK-01",
+      "socket_id": "SOCK-2",
+      "tray_id": "TRAY-CB1-NEW",
+      "order_id": "ORDER-CB1-NEW",
+      "sequence_id": "SEQ-CB-20261203-01-02",
+      "at": "2026-12-03T09:12:00+08:00",
+      "simulated": true,
+      "detail": "凭 SEQ-CB-20261203-01-02 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-2 释放新托盘"
+    },
+    {
+      "event_id": "REL-SIM-RACK-01-0004",
+      "round_id": "RST-A-20261203",
+      "rack_id": "SIM-RACK-01",
+      "socket_id": "SOCK-R1",
+      "tray_id": "TRAY-RSTA-RECOVER-A",
+      "order_id": "ORDER-RSTA-REC-A",
+      "sequence_id": "SEQ-RST-A-20261203-03",
+      "at": "2026-12-03T10:20:00+08:00",
+      "simulated": true,
+      "detail": "凭 SEQ-RST-A-20261203-03 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-R1 释放新托盘"
+    },
+    {
+      "event_id": "REL-SIM-RACK-01-0006",
+      "round_id": "RST-B-20261203",
+      "rack_id": "SIM-RACK-01",
+      "socket_id": "SOCK-R1",
+      "tray_id": "TRAY-B1",
+      "order_id": "NEW-TRIAL-B1",
+      "sequence_id": "SEQ-RST-B-20261203-03",
+      "at": "2026-12-03T10:55:00+08:00",
+      "simulated": true,
+      "detail": "凭 SEQ-RST-B-20261203-03 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-R1 释放新托盘"
+    },
+    {
+      "event_id": "REL-SIM-RACK-01-0008",
+      "round_id": "RST-B-20261203",
+      "rack_id": "SIM-RACK-01",
+      "socket_id": "SOCK-R2",
+      "tray_id": "TRAY-B2",
+      "order_id": "NEW-TRIAL-B2",
+      "sequence_id": "SEQ-RST-B-20261203-03",
+      "at": "2026-12-03T11:00:00+08:00",
+      "simulated": true,
+      "detail": "凭 SEQ-RST-B-20261203-03 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-R2 释放新托盘"
+    },
+    {
+      "event_id": "REL-SIM-RACK-01-0010",
+      "round_id": "OUT-20261203-03",
+      "rack_id": "SIM-RACK-01",
+      "socket_id": "SOCK-3",
+      "tray_id": "TRAY-OUT3-NEW",
+      "order_id": "ORDER-OUT3-01",
+      "sequence_id": "SEQ-OUT-20261203-03-03",
+      "at": "2026-12-03T11:36:00+08:00",
+      "simulated": true,
+      "detail": "凭 SEQ-OUT-20261203-03-03 的可行次序通过全部闸门，在模拟台 SIM-RACK-01/SOCK-3 释放新托盘"
+    }
+  ],
+  "reservations": [
+    {
+      "reservation_id": "RES-ORDER-CB1-RES",
+      "order_id": "ORDER-CB1-RES",
+      "round_id": "CB-20261203-01/SOLE-SOCKET",
+      "rack_id": "SIM-RACK-02",
+      "sequence_id": "SEQ-CB-20261203-01-02",
+      "reason": "NO_FREE_TEST_SOCKET_OCCUPIED_BY_PROTECTED_TRAY",
+      "waiting_for": "释放出一个空测试插座（且不触动上一客户保护托盘）",
+      "created_at": "2026-12-03T09:18:00+08:00",
+      "status": "WAITING_SOCKET"
+    }
+  ],
+  "fault_events": [
+    {
+      "event": "RACK_FAULT_RESTART",
+      "rack_id": "SIM-RACK-01",
+      "at": "2026-12-03T10:00:00+08:00",
+      "note": "同一个试架故障重启；机房长期保管物品二选一（方案A/B 均已演练）"
+    },
+    {
+      "event": "NEW_POWER_OUTAGE",
+      "rack_id": "SIM-RACK-01",
+      "at": "2026-12-03T11:20:00+08:00",
+      "restored_at": "2026-12-03T11:25:00+08:00",
+      "round_id": "OUT-20261203-03"
+    }
+  ]
+}
